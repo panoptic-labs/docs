@@ -51,7 +51,9 @@ Panoptic lets a trader take either a long or short view on an LP position: hold 
 
   
 
-$breakeven multiplier = gamma scalping P&L ÷ fees$
+$$
+\text{Breakeven Multiplier} = \text{Gamma Scalping P\&L} \div \text{Fees}
+$$
 
   
 
