@@ -20,7 +20,7 @@ _**Panoptic is debuting its platform-native "breakeven spread multiplier surface
 -   Realized volatility and range width set the fair multiplier, from 0.51 for yearly ranges in calm markets to 1.40 for daily ranges in volatile ones. Read the other way, a traded multiplier implies the volatility at which a position breaks even.
     
 
-## S1 An LP position is a short perpetual option with two volatility-driven cash flows
+## An LP position is a short perpetual option with two volatility-driven cash flows
 
   
 
@@ -45,7 +45,7 @@ However, nothing in an AMM’s fee design explicitly ties the first cash flow to
 
 In this report, we map the ratio between the two cash flows and define the multiplier at which they break even. We map it against realized volatility, range width (Panoptic standardizes LP position widths as daily, weekly, monthly and yearly by matching the gamma of the position to that of a vanilla option of a given tenor) and against the center of the range (the analogue of its strike).
 
-## S2 What the multiplier is, and why it must exist
+## What the multiplier is, and why it must exist
 
 Panoptic lets a trader take either a long or short view on an LP position: hold the convexity and pay streamia, or sell it and receive streamia. If convexity is fairly priced, the price paid to hold it should be (on average) equal what holding it earns. The ratio between the expectation of the cost of short convexity and its compensation in accumulated trading fees defines a fair, or breakeven, multiplier:
 
@@ -95,7 +95,7 @@ Figure 3 plots the resulting fitted curve of fees accrued as a function of reali
 
 The core result is that LP accrued trading fees and the P&L from gamma scalping the short-convexity position are different functions of volatility. Therefore, no single multiplier is fair in all markets. Furthermore, the fair multiplier is an invertible function of realized volatility, meaning that a multiplier set by an informed, efficient, and liquid market can be used as an implication of the instantaneous volatility rate expected by the market.
 
-## S3 The multiplier surface
+## The multiplier surface
 
 Figure 3 shows the relationship between fees or gamma scalping P&L and realized volatility for a single representative position, with an effective strike ATM and an effective tenor of one-week. Repeating the fit at several effective tenors the breakeven multiplier as a surface over realized volatility and range width (Figure 4, for ranges centered at 50 delta).
 
@@ -129,7 +129,7 @@ The mapping also runs the other way. Because the breakeven multiplier rises stea
 
 Panoptic's current convention converts a multiplier into a volatility as IV = RV·√multiplier, which treats streamia as linear in variance: a multiplier of 1 is then fair at any volatility. Our fits show fees growing more slowly than variance, so a multiplier of 1 is fair only near 60% RV for the weekly 50Δ position, and the fair multiplier is higher in more volatile markets.
 
-## S4 Conclusion and caveats
+## Conclusion and caveats
 
 The multiplier exists because an AMMs fee structure and an LP's gamma scalping P&L are both functions of (but respond differently to) volatility. Over two years of ETH-USDC 5bps data, fees grew as $σ^{1.66}$ against $σ^2$ for gamma scalping P&L, so the fair multiplier rises with realized volatility and is highest for narrow ranges. Across the widths Panoptic lists and realized volatility of 20% to 150%, it runs from 0.51 to 1.40, and it can be read in either direction: as the fair multiplier for a view on volatility, or as the volatility a traded multiplier implies.
 
