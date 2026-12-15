@@ -28,6 +28,20 @@
 .blog-page-content h2 { font-size: 1.5em; }
 .blog-page-content h3 { font-size: 1.25em; }
 
+/* Keep the FAQ heading and its permalink on one line. */
+.blog-page-content #frequently-asked-questions {
+  display: flex;
+  margin-top: 2.5rem;
+}
+
+.blog-page-content #frequently-asked-questions ~ h3 {
+  margin: 2rem 0 0.625rem;
+}
+
+.blog-page-content #frequently-asked-questions + h3 {
+  margin-top: 1.25rem;
+}
+
 /* Images: constrain to reasonable size, don't stretch */
 .blog-page-content img {
   max-width: 100%;
