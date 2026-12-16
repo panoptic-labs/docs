@@ -123,11 +123,11 @@ For a trader, the surface answers a practical question: what multiplier is fair 
 
   
 
-The mapping also runs the other way. Because the breakeven multiplier rises steadily with RV, a traded multiplier implies the realized volatility at which a position breaks even. That is an implied-volatility-like number, but not an implied volatility in the vanilla sense. The multiplier prices volatility as it is realized and paid for, not through an upfront premium on future volatility
+For the weekly 50Δ position, the fitted breakeven multiplier rises steadily with RV. A trader can therefore read the curve in reverse to find the RV at which a given traded multiplier would break even.
 
   
 
-Panoptic's current convention converts a multiplier into a volatility as IV = RV·√multiplier, which treats streamia as linear in variance: a multiplier of 1 is then fair at any volatility. Our fits show fees growing more slowly than variance, so a multiplier of 1 is fair only near 60% RV for the weekly 50Δ position, and the fair multiplier is higher in more volatile markets.
+Panoptic calculates the breakeven multiplier as (RV / IV)², or equivalently IV = RV/√multiplier. A multiplier of 1 breaks even when RV equals IV. In our weekly 50Δ fit, that happens near 60% RV. Because gamma scalping P&L grows as $σ^2$ while fees grow as $σ^{1.66}$, the fair multiplier rises as $σ^{0.34}$.
 
 ## Conclusion and caveats
 
