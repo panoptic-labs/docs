@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "crypto", "name": "Crypto",
+    "question": "Can I earn premium on coins I already hold?",
+    "answer": "Start with the token in your wallet and choose what you would accept for it. A covered call can gradually exchange the available balance for the quote token while earning variable premium inside your range.",
+    "example": "A Bitcoin holder could choose WBTC/USDC on Ethereum to set a USDC target, or WBTC/WETH to increase an ether balance. In the second market a rally in both assets can leave their exchange rate nearly unchanged.",
+    "note": "Check the wrapper before moving funds. The Base Zcash pool takes cbZEC, and Ethereum’s Solana market uses wrapped SOL."
+  },
+  {
+    "slug": "defi", "name": "DeFi",
+    "question": "Which DeFi tokens can I sell into wrapped ether?",
+    "answer": "Look for WETH as the second token below. That choice measures each bound in wrapped ether. USDC markets suit holders who want to set a stablecoin target instead.",
+    "example": "An AAVE holder can compare a USDC range on Ethereum with a WETH range on the same network. Even if AAVE rises in dollars, it can fall against WETH. Recalculate both bounds when you change the quote.",
+    "note": "Check the balance you can actually use. A lending receipt, vault share or liquidity position cannot stand in for the underlying governance token."
+  },
+  {
+    "slug": "gold", "name": "Gold",
+    "question": "Which gold instrument do you hold?",
+    "answer": "XAUt and PAXG have separate Ethereum markets. GLD here is the Robinhood token for SPDR Gold Trust on Robinhood Chain. Each market uses its own token contract and price unit.",
+    "example": "If you hold half a PAXG, enter 0.5 and choose prices in USDC per whole PAXG. For XAUt the quote is USDT. A GLD bound is measured in USDG per GLD token, so a gold price per ounce is not a substitute.",
+    "note": "These instruments have different issuer and tracking risks. Physical gold and GLD shares in a brokerage account cannot fund these calls."
+  },
+  {
+    "slug": "stocks", "name": "Stocks",
+    "question": "Can I write a covered call on a tokenized stock?",
+    "answer": "Choose the exact token in your wallet. These markets quote the token in USDG. Brokerage shares cannot be deposited directly, and a token’s trading price can diverge from the share price.",
+    "example": "For tokenized NVIDIA, a balance of NVDA on Robinhood Chain and a balance of wNVDAx on Ink belong to different contracts. Preview each separately using its own pool price and available amount.",
+    "note": "Full conversion leaves you holding USDG on the selected network. Check the issuer terms and your trading eligibility before proceeding."
+  },
+  {
+    "slug": "etfs", "name": "ETFs",
+    "question": "How do I set a range for tokenized index exposure?",
+    "answer": "Use USDG per SPY or QQQ token, or per wrapped xStock on Ink. The market prices one token at a time. Index points and the value of the entire portfolio use different units.",
+    "example": "Suppose you hold five wSPYx on Ink and would sell two. Enter two wSPYx to preview conversion into USDG. The other three remain outside the position and retain their exposure above the upper bound.",
+    "note": "The supported wrappers have their own prices and issuer risks. ETF shares held through a broker cannot be used directly."
+  },
+  {
+    "slug": "ethereum", "name": "Ethereum", "network": true,
+    "question": "Should I choose USDC, USDT or WETH on Ethereum?",
+    "answer": "Choose the proceeds you would be comfortable holding. USDC and USDT give you stablecoin denominations. WETH expresses a relative price between the tokens in the pool.",
+    "example": "A LINK holder can set a USDC target or decide how much WETH each LINK should fetch. Use the LINK/WETH market only if wrapped ether is an acceptable result after full conversion.",
+    "note": "Check token contracts carefully. Ethereum has separate WBTC and cbBTC markets, and the ETH selling market uses WETH."
+  },
+  {
+    "slug": "base", "name": "Base", "network": true,
+    "question": "Can I use cbBTC or cbZEC on Base?",
+    "answer": "The Base markets use the Coinbase wrapped tokens. Both have USDC pairs, and cbBTC also has a WETH pair. Start with the balance already on Base.",
+    "example": "For a gradual sale of cbZEC, choose the USDC price you would accept per token and enter only the amount you would part with. Native ZEC in a Zcash wallet is outside this pool.",
+    "note": "A full conversion in cbBTC/WETH leaves you with WETH on Base. Switching to USDC changes the unit of every price in the range."
+  },
+  {
+    "slug": "arbitrum", "name": "Arbitrum", "network": true,
+    "question": "Which Arbitrum positions can convert into WETH?",
+    "answer": "ARB and PENDLE are quoted in wrapped ether here. The listed WBTC and WETH markets instead convert into USDC.",
+    "example": "For a PENDLE holder targeting more ether, enter a WETH price per PENDLE. A dollar rally alone may leave your position below the lower bound if ether appreciates faster.",
+    "note": "PENDLE also has an Ethereum market. Check the network of your balance before comparing the two estimates."
+  },
+  {
+    "slug": "bnb-chain", "name": "BNB Chain", "network": true,
+    "question": "What can I receive for WBNB?",
+    "answer": "Choose USDT or the ETH token on BNB Chain. Both previews start with wrapped BNB. The supported selling direction matters even when you recognize both tokens in the pair.",
+    "example": "Choose WBNB/USDT to set a stablecoin target. If you prefer ETH proceeds, open WBNB/ETH and decide how many ETH tokens you would accept per WBNB.",
+    "note": "Your proceeds stay on BNB Chain. These links preview selling WBNB only."
+  },
+  {
+    "slug": "unichain", "name": "Unichain", "network": true,
+    "question": "What happens to my HYPE if the price reverses?",
+    "answer": "While a HYPE/USDC covered call stays open, a fall through the range can shift a USDC balance back toward HYPE. The weekly outlook does not schedule a sale.",
+    "example": "Imagine selling through a range of 60 to 65 USDC. Above 65 the position holds USDC. A move back to 63 gives you a mix again, and below 60 you hold HYPE.",
+    "note": "Use the HYPE token on Unichain. You retain downside exposure and give up gains above the range."
+  },
+  {
+    "slug": "ink", "name": "Ink", "network": true,
+    "question": "Why do the Ink tickers start with a w?",
+    "answer": "These pools use wrapped xStocks, with USDG as the quote token. Match the complete ticker and contract to the asset on Ink before choosing an amount.",
+    "example": "For Netflix exposure, enter the amount of wNFLXx you hold on Ink. Use the selected wrapper’s price for the range. Here, both bounds are in USDG per wNFLXx.",
+    "note": "A brokerage share or an unwrapped token cannot replace that balance. The wrapper’s price can differ from the reference instrument."
+  },
+  {
+    "slug": "robinhood", "name": "Robinhood Chain", "network": true,
+    "question": "Can I use shares from my brokerage account?",
+    "answer": "These pools require the matching Robinhood token on Robinhood Chain. They use USDG for prices and proceeds. A brokerage holding alone does not supply the token.",
+    "example": "Choose GOOGL to preview a call on tokenized Alphabet Class A. Check the final letter and contract, then set the USDG amount per GOOGL token you would accept.",
+    "note": "Stock, ETF and gold exposure are represented by separate tokens. Availability depends on the instrument and app eligibility checks."
+  }
+]

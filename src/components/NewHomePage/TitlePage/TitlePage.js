@@ -1,44 +1,44 @@
 import "./TitlePage.css"
 import "@fontsource-variable/space-grotesk"
 import "@fontsource/jetbrains-mono"
-// ScrollingTokens removed — will revisit with UI screenshots
-// import ScrollingTokens from "../ScrollingTokens/ScrollingTokens"
 import React from "react";
-import entities from "../../../data/entities.cjs";
-import HeroVisual from "../HeroVisual/HeroVisual";
-import { APP_LINK } from "../../../constants";
+import Link from "@docusaurus/Link";
+import { useEarnPreview } from "../../earn/useEarnPreview";
 
-const TitlePage = () => {
+function YieldPreview() {
+  const { row, preview } = useEarnPreview();
+  return (
+    <div className="hero-preview" ref={row}>
+      {preview}
+      <p>
+        Yield varies. You give up gains above your range and remain exposed to losses below it.{" "}
+        <Link to="/earn/methodology">How estimates work →</Link>
+      </p>
+    </div>
+  );
+}
+
+export default function TitlePage() {
   return (
     <div className="title-page">
-      {/* Static layered backgrounds (parallax removed — app hero has none) */}
       <div className="hero-glow" aria-hidden="true" />
       <div className="hero-grid" aria-hidden="true" />
 
       <div className="hero-content">
         <div className="hero-copy">
-          <p className="hero-eyebrow">Perpetual options protocol</p>
-
           <h1 className="hero-title">
-            Trade volatility.<br/>
-            Earn more from your liquidity.
+            Earn yield on <span>your tokens.</span>
           </h1>
-
           <p className="hero-subtitle">
-            {entities.description}
+            Choose the prices you’d sell at. With a perpetual covered call,
+            you can earn premium while your token trades in that range.
           </p>
-
           <div className="hero-cta">
-            <a href={APP_LINK} className="btn-launch" target="_blank" rel="noopener noreferrer">
-              Migrate your position →
-            </a>
-            <a href="/docs/intro" className="btn-outline">
-              Read the Docs
-            </a>
+            <Link to="/earn" className="btn-launch">Explore assets →</Link>
+            <Link to="/docs/intro" className="btn-outline">Read the docs</Link>
           </div>
         </div>
-
-        <HeroVisual />
+        <YieldPreview />
       </div>
 
       <a href="#mechanism" className="hero-scroll-hint">
@@ -47,28 +47,6 @@ const TitlePage = () => {
           <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       </a>
-
-      {/* Stats commented out — uncomment when we have traction
-      <div className="stats-section">
-        <div className="stats-grid">
-          {[
-            { end: 50, prefix: "$", suffix: "M+", label: "Total Value Locked" },
-            { end: 500, prefix: "$", suffix: "M+", label: "Cumulative Volume" },
-            { end: 500, prefix: "", suffix: "+", label: "Active Markets" },
-            { end: 100, prefix: "", suffix: "K+", label: "Trades Executed" },
-          ].map((stat, i) => (
-            <motion.div className="stat-card" key={stat.label} custom={i} variants={statItem} initial="hidden" animate="show">
-              <div className="stat-number"><CountUpStat end={stat.end} prefix={stat.prefix} suffix={stat.suffix} /></div>
-              <div className="stat-label">{stat.label}</div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-      */}
-
-      {/* ScrollingTokens removed — will revisit with UI screenshots */}
     </div>
-  )
+  );
 }
-
-export default TitlePage

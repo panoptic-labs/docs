@@ -1,0 +1,131 @@
+.page {
+  width: min(1180px, 92%);
+  margin: 0 auto;
+  padding: 2rem 0 5rem;
+  line-height: 1.6;
+  --edge: var(--ifm-color-emphasis-300);
+  --tint: rgba(150, 105, 248, .08);
+}
+.page a { text-decoration: none; font-weight: 600; }
+.page :is(a, select, input, button, summary):focus-visible { outline: 3px solid #ae88fa; outline-offset: 4px; }
+.page h1 { font-size: clamp(2.65rem, 5.2vw, 4.7rem); letter-spacing: -.055em; line-height: 1.04; margin: 1.25rem 0; }
+.page h1 em { font-style: normal; color: var(--ifm-link-color); }
+.page h2 { font-size: clamp(1.45rem, 3vw, 2rem); margin: 0; letter-spacing: -.035em; }
+.page h3 { margin-top: 2.25rem; }
+.page p { margin: 1rem 0; }
+.guide {
+  display: grid;
+  grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr);
+  gap: 6%;
+  align-items: start;
+  margin: 1.5rem 0 3.25rem;
+}
+.guide p { font-size: 1.1rem; }
+.page p.note, .page small { color: var(--ifm-color-emphasis-700); font-size: .9rem; }
+.page .kicker { font-size: .8rem; text-transform: uppercase; font-weight: 700; letter-spacing: .15em; color: var(--ifm-link-color); }
+.bar, .chips { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.bar input {
+  display: block;
+  padding: .8rem;
+  border-radius: .75rem;
+  font: inherit;
+  font-size: 1rem;
+  color: inherit;
+  background: var(--ifm-background-color);
+  border: 1px solid var(--edge);
+  max-width: 100%;
+}
+.bar { justify-content: space-between; }
+.bar input { width: min(100%, 340px); }
+.section { padding: 2.5rem 0; border-top: 1px solid var(--edge); scroll-margin-top: 5rem; }
+.cards, .list, .steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1rem; }
+.card, .markets { padding: 1.4rem; border: 1px solid var(--edge); border-radius: 1.2rem; background: var(--tint); }
+.card dl div { display: flex; align-items: baseline; justify-content: space-between; gap: .45rem; }
+.card strong, .markets a, .list a, .chips a, .venue, .page .kicker {
+  display: flex;
+  gap: .7rem;
+  align-items: center;
+}
+.card strong { font-size: 1.35rem; margin-bottom: .65rem; --icon-size: 34px; }
+.card strong > span:last-child, .venue { margin-left: auto; }
+.venue { --icon-size: 18px; gap: .4rem; font-size: .9rem; }
+.chips a { --icon-size: 21px; gap: .5rem; }
+.markets { --pair-size: 29px; background: #100b20; border-color: #ffffff30; color: white; }
+.markets .venue { color: #cfc8dd; }
+.list a { --icon-size: 34px; }
+.list strong { display: block; }
+.list a > div { min-width: 0; }
+.list a > div span { display: block; font-size: .86rem; }
+
+.page a.card, .page .list a, .markets a { color: inherit; }
+.card strong > span:last-child, .card dl div:last-child dd { color: var(--ifm-link-color); }
+.card dl { border-top: 1px solid var(--edge); margin: 1rem 0 0; padding-top: .75rem; font-size: .9rem; }
+.card dd { margin: 0; font-variant-numeric: tabular-nums; }
+.card dt, .list a > div span, .card > span { font-weight: 400; color: var(--ifm-color-emphasis-700); }
+.chips { margin: 1.5rem 0; }
+.chips a { padding: .4rem 1rem; border-radius: 2rem; border: 1px solid var(--edge); }
+.list { gap: 0 1.75rem; margin-bottom: 1rem; }
+.list a, .markets a { border-bottom: 1px solid var(--edge); padding: .95rem 0; }
+
+.page a.card:hover, .chips a:hover, .list a:hover, .markets a:hover { border-color: var(--ifm-link-color); color: var(--ifm-link-color); }
+.steps { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2rem; margin-top: 2rem; }
+.steps strong { display: block; margin-bottom: .5rem; }
+.steps li::marker { color: var(--ifm-link-color); font-weight: bold; }
+.section details { border-bottom: 1px solid var(--edge); padding: 1.3rem 0; max-width: 820px; }
+.section summary { cursor: pointer; font-weight: 600; }
+.section button { color: var(--ifm-link-color); background: none; border: 0; cursor: pointer; }
+.guide { margin-top: 3rem; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); }
+.guide h1 { font-size: clamp(2.35rem, 4.6vw, 4rem); }
+.guide h2 { margin-top: 2rem; }
+.markets h2 { margin: 0 0 .5rem; font-size: 1.45rem; }
+.markets a:last-child { border-bottom: none; }
+.page.branded {
+  width: min(100%, 1400px);
+  padding-inline: clamp(1rem, 6vw, 110px);
+}
+.hero {
+  max-width: 780px;
+  margin: 2.5rem auto 3rem;
+  text-align: center;
+}
+.hero h1 { font-size: clamp(2rem, 4.5vw, 3.6rem); margin-bottom: 2rem; }
+.hero h1 em { color: #b699ff; font-style: normal; }
+.hero section { min-height: 260px; text-align: left; }
+.hero .note { max-width: 64ch; margin: 1.25rem auto 0; }
+.guide .kicker { --icon-size: 36px; }
+.guide .markets a { border-color: #ffffff20; }
+.guide .markets a:hover { border-color: var(--ifm-link-color); }
+@media (max-width: 640px) {
+  .page.branded { padding-inline: 1rem; }
+  .markets { padding: 1rem; --pair-size: 23px; }
+  .markets a { flex-wrap: wrap; gap: .35rem .55rem; font-size: .88rem; }
+  .markets .venue { font-size: .78rem; }
+  .card strong { font-size: 1rem; --icon-size: 24px; gap: .35rem; }
+}
+@media (max-width: 1000px) {
+  .page { max-width: 720px; }
+  .page.branded { max-width: none; padding-inline: max(4%, (100% - 720px) / 2); }
+  .guide { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 0; }
+  .guide > * { width: 100%; }
+  .branded .hero { margin-top: 1.5rem; }
+  .cards, .list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .guide { margin-top: 1.5rem; }
+}
+@media (max-width: 640px) {
+  .steps, .list { grid-template-columns: 1fr; }
+  .steps { gap: 1rem; }
+  .card { padding: .8rem; }
+  .card dl div { display: block; }
+  .card dt { margin-top: .45rem; }
+  .card > span { font-size: .8rem; }
+  .page h1 { margin: .6rem 0; }
+  .section { padding: 1.7rem 0; }
+  .markets { padding: 1rem; }
+}
+
+.method { max-width: 46rem; margin: 3rem auto; font-size: 1.08rem; }
+.method h1 { font-size: clamp(2.2rem, 5vw, 3.7rem); }
+.method section { margin-top: 2.5rem; }
+.example { padding: 1.4rem; margin: 1.5rem 0; background: var(--tint); border-left: 3px solid var(--ifm-link-color); }
+.example h3 { margin: 0; font-size: 1.15rem; }
+.example p:last-child { margin-bottom: 0; }

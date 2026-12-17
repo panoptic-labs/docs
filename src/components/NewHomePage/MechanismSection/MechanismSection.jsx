@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import entities from "../../../data/entities.cjs";
 import "./MechanismSection.css";
 
 export default function MechanismSection() {
@@ -31,14 +32,12 @@ export default function MechanismSection() {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
-          A concentrated liquidity position already behaves like an option: it gains
-          and loses as price moves through its range. Panoptic makes that explicit.
-          Traders borrow a range to open a position, and pay the provider a fee that
-          streams for as long as they hold it.
+          {entities.description}.
           <br/><br/>
-          Because the AMM does the pricing, there is nothing else to build around it —
-          no separate pool of options liquidity, no order book to match against, and
-          no expiry date forcing anyone out of a position.
+          When you sell a covered call, you choose a price range where you’re
+          willing to sell your tokens. As the price rises through that range,
+          your tokens gradually convert into the other asset in the pair.
+          If the price falls back through the range, the mix shifts back too.
         </motion.p>
       </div>
     </section>

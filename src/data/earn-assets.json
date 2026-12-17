@@ -1,0 +1,894 @@
+[
+  {
+    "slug": "btc",
+    "name": "Bitcoin",
+    "aliases": [
+      "BTC",
+      "Bitcoin",
+      "WBTC",
+      "cbBTC"
+    ],
+    "category": "crypto",
+    "featuredRank": 2,
+    "status": "draft",
+    "image": "/img/earn-btc.png",
+    "defaultMarket": "wbtc",
+    "markets": [
+      {
+        "id": "wbtc",
+        "base": "WBTC",
+        "quote": "USDC",
+        "network": "Ethereum",
+        "href": "/earn/wbtc/usdc"
+      },
+      {
+        "id": "cbbtc",
+        "base": "cbBTC",
+        "quote": "USDC",
+        "network": "Ethereum",
+        "href": "/earn/cbbtc/usdc"
+      },
+      {
+        "id": "cbbtc-base",
+        "base": "cbBTC",
+        "quote": "USDC",
+        "network": "Base",
+        "href": "/earn/cbbtc/usdc?chain=base"
+      },
+      {
+        "id": "wbtc-arbitrum",
+        "base": "WBTC",
+        "quote": "USDC",
+        "network": "Arbitrum",
+        "href": "/earn/wbtc/usdc?chain=arbitrum"
+      },
+      {
+        "id": "wbtc-eth",
+        "base": "WBTC",
+        "quote": "WETH",
+        "network": "Ethereum",
+        "href": "/earn/wbtc/eth"
+      },
+      {
+        "id": "cbbtc-eth-base",
+        "base": "cbBTC",
+        "quote": "WETH",
+        "network": "Base",
+        "href": "/earn/cbbtc/eth"
+      }
+    ]
+  },
+  {
+    "slug": "eth",
+    "name": "Ether",
+    "aliases": [
+      "ETH",
+      "Ether",
+      "WETH"
+    ],
+    "category": "crypto",
+    "featuredRank": 3,
+    "status": "draft",
+    "image": "/img/earn-eth.png",
+    "defaultMarket": "eth",
+    "markets": [
+      {
+        "id": "eth",
+        "base": "WETH",
+        "quote": "USDC",
+        "network": "Ethereum",
+        "href": "/earn/eth/usdc"
+      },
+      {
+        "id": "eth-base",
+        "base": "WETH",
+        "quote": "USDC",
+        "network": "Base",
+        "href": "/earn/eth/usdc?chain=base"
+      },
+      {
+        "id": "eth-arbitrum",
+        "base": "WETH",
+        "quote": "USDC",
+        "network": "Arbitrum",
+        "href": "/earn/eth/usdc?chain=arbitrum"
+      }
+    ]
+  },
+  {
+    "slug": "zec",
+    "name": "Zcash",
+    "aliases": [
+      "ZEC",
+      "Zcash",
+      "cbZEC"
+    ],
+    "category": "crypto",
+    "featuredRank": 4,
+    "status": "draft",
+    "image": "/img/earn-zec.png",
+    "defaultMarket": "cbzec-base",
+    "markets": [
+      {
+        "id": "cbzec-base",
+        "base": "cbZEC",
+        "quote": "USDC",
+        "network": "Base",
+        "href": "/earn/cbzec/usdc"
+      }
+    ]
+  },
+  {
+    "slug": "sol",
+    "name": "Solana",
+    "aliases": [
+      "SOL",
+      "Solana"
+    ],
+    "category": "crypto",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-sol.png",
+    "defaultMarket": "sol-eth",
+    "markets": [
+      {
+        "id": "sol-eth",
+        "base": "SOL",
+        "quote": "WETH",
+        "network": "Ethereum",
+        "href": "/earn/sol/eth"
+      }
+    ]
+  },
+  {
+    "slug": "bnb",
+    "name": "BNB",
+    "aliases": [
+      "BNB",
+      "WBNB"
+    ],
+    "category": "crypto",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-bnb.png",
+    "defaultMarket": "wbnb-bnb",
+    "markets": [
+      {
+        "id": "wbnb-bnb",
+        "base": "WBNB",
+        "quote": "USDT",
+        "network": "BNB Chain",
+        "href": "/earn/wbnb/usdt"
+      },
+      {
+        "id": "wbnb-eth-bnb",
+        "base": "WBNB",
+        "quote": "ETH",
+        "network": "BNB Chain",
+        "href": "/earn/wbnb/eth"
+      }
+    ]
+  },
+  {
+    "slug": "hype",
+    "name": "HYPE",
+    "aliases": [
+      "HYPE"
+    ],
+    "category": "crypto",
+    "featuredRank": 1,
+    "status": "draft",
+    "image": "/img/earn-hype.png",
+    "defaultMarket": "hype-unichain",
+    "markets": [
+      {
+        "id": "hype-unichain",
+        "base": "HYPE",
+        "quote": "USDC",
+        "network": "Unichain",
+        "href": "/earn/hype/usdc"
+      }
+    ]
+  },
+  {
+    "slug": "near",
+    "name": "NEAR",
+    "aliases": [
+      "NEAR"
+    ],
+    "category": "crypto",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-near.png",
+    "defaultMarket": "near",
+    "markets": [
+      {
+        "id": "near",
+        "base": "NEAR",
+        "quote": "USDC",
+        "network": "Ethereum",
+        "href": "/earn/near/usdc"
+      }
+    ]
+  },
+  {
+    "slug": "lit",
+    "name": "Lighter",
+    "aliases": [
+      "LIT",
+      "Lighter"
+    ],
+    "category": "crypto",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-lit.png",
+    "defaultMarket": "lit",
+    "markets": [
+      {
+        "id": "lit",
+        "base": "LIT",
+        "quote": "USDC",
+        "network": "Ethereum",
+        "href": "/earn/lit/usdc"
+      }
+    ]
+  },
+  {
+    "slug": "vvv",
+    "name": "Venice",
+    "aliases": [
+      "VVV",
+      "Venice"
+    ],
+    "category": "crypto",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-vvv.png",
+    "defaultMarket": "vvv-base",
+    "markets": [
+      {
+        "id": "vvv-base",
+        "base": "VVV",
+        "quote": "USDC",
+        "network": "Base",
+        "href": "/earn/vvv/usdc"
+      }
+    ]
+  },
+  {
+    "slug": "wprl",
+    "name": "Wrapped Pearl",
+    "aliases": [
+      "WPRL",
+      "Wrapped Pearl"
+    ],
+    "category": "crypto",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-wprl.png",
+    "defaultMarket": "wprl-usdt",
+    "markets": [
+      {
+        "id": "wprl-usdt",
+        "base": "WPRL",
+        "quote": "USDT",
+        "network": "Ethereum",
+        "href": "/earn/wprl/usdt"
+      }
+    ]
+  },
+  {
+    "slug": "arb",
+    "name": "Arbitrum",
+    "aliases": [
+      "ARB",
+      "Arbitrum"
+    ],
+    "category": "defi",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-arb.png",
+    "defaultMarket": "arb-eth-arbitrum",
+    "markets": [
+      {
+        "id": "arb-eth-arbitrum",
+        "base": "ARB",
+        "quote": "WETH",
+        "network": "Arbitrum",
+        "href": "/earn/arb/eth"
+      }
+    ]
+  },
+  {
+    "slug": "link",
+    "name": "Chainlink",
+    "aliases": [
+      "LINK",
+      "Chainlink"
+    ],
+    "category": "defi",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-link.png",
+    "defaultMarket": "link",
+    "markets": [
+      {
+        "id": "link",
+        "base": "LINK",
+        "quote": "USDC",
+        "network": "Ethereum",
+        "href": "/earn/link/usdc"
+      },
+      {
+        "id": "link-eth",
+        "base": "LINK",
+        "quote": "WETH",
+        "network": "Ethereum",
+        "href": "/earn/link/eth"
+      }
+    ]
+  },
+  {
+    "slug": "uni",
+    "name": "Uniswap",
+    "aliases": [
+      "UNI",
+      "Uniswap"
+    ],
+    "category": "defi",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-uni.png",
+    "defaultMarket": "uni",
+    "markets": [
+      {
+        "id": "uni",
+        "base": "UNI",
+        "quote": "USDC",
+        "network": "Ethereum",
+        "href": "/earn/uni/usdc"
+      },
+      {
+        "id": "uni-eth",
+        "base": "UNI",
+        "quote": "WETH",
+        "network": "Ethereum",
+        "href": "/earn/uni/eth"
+      }
+    ]
+  },
+  {
+    "slug": "aave",
+    "name": "Aave",
+    "aliases": [
+      "AAVE",
+      "Aave"
+    ],
+    "category": "defi",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-aave.png",
+    "defaultMarket": "aave",
+    "markets": [
+      {
+        "id": "aave",
+        "base": "AAVE",
+        "quote": "USDC",
+        "network": "Ethereum",
+        "href": "/earn/aave/usdc"
+      },
+      {
+        "id": "aave-eth",
+        "base": "AAVE",
+        "quote": "WETH",
+        "network": "Ethereum",
+        "href": "/earn/aave/eth"
+      }
+    ]
+  },
+  {
+    "slug": "ena",
+    "name": "Ethena",
+    "aliases": [
+      "ENA",
+      "Ethena"
+    ],
+    "category": "defi",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-ena.png",
+    "defaultMarket": "ena-eth",
+    "markets": [
+      {
+        "id": "ena-eth",
+        "base": "ENA",
+        "quote": "WETH",
+        "network": "Ethereum",
+        "href": "/earn/ena/eth"
+      }
+    ]
+  },
+  {
+    "slug": "pendle",
+    "name": "Pendle",
+    "aliases": [
+      "PENDLE",
+      "Pendle"
+    ],
+    "category": "defi",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-pendle.png",
+    "defaultMarket": "pendle-eth",
+    "markets": [
+      {
+        "id": "pendle-eth",
+        "base": "PENDLE",
+        "quote": "WETH",
+        "network": "Ethereum",
+        "href": "/earn/pendle/eth"
+      },
+      {
+        "id": "pendle-eth-arbitrum",
+        "base": "PENDLE",
+        "quote": "WETH",
+        "network": "Arbitrum",
+        "href": "/earn/pendle/eth?chain=arbitrum"
+      }
+    ]
+  },
+  {
+    "slug": "morpho",
+    "name": "Morpho",
+    "aliases": [
+      "MORPHO",
+      "Morpho"
+    ],
+    "category": "defi",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-morpho.png",
+    "defaultMarket": "morpho-eth-base",
+    "markets": [
+      {
+        "id": "morpho-eth-base",
+        "base": "MORPHO",
+        "quote": "WETH",
+        "network": "Base",
+        "href": "/earn/morpho/eth"
+      }
+    ]
+  },
+  {
+    "slug": "eigen",
+    "name": "Eigen",
+    "aliases": [
+      "EIGEN",
+      "Eigen"
+    ],
+    "category": "defi",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-eigen.png",
+    "defaultMarket": "eigen",
+    "markets": [
+      {
+        "id": "eigen",
+        "base": "EIGEN",
+        "quote": "USDC",
+        "network": "Ethereum",
+        "href": "/earn/eigen/usdc"
+      }
+    ]
+  },
+  {
+    "slug": "drv",
+    "name": "Derive",
+    "aliases": [
+      "DRV",
+      "Derive"
+    ],
+    "category": "defi",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-drv.png",
+    "defaultMarket": "drv",
+    "markets": [
+      {
+        "id": "drv",
+        "base": "DRV",
+        "quote": "USDC",
+        "network": "Ethereum",
+        "href": "/earn/drv/usdc"
+      },
+      {
+        "id": "drv-base",
+        "base": "DRV",
+        "quote": "USDC",
+        "network": "Base",
+        "href": "/earn/drv/usdc?chain=base"
+      }
+    ]
+  },
+  {
+    "slug": "xaut",
+    "name": "Tether Gold",
+    "aliases": [
+      "XAUT",
+      "Tether Gold",
+      "XAUt"
+    ],
+    "category": "gold",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-xaut.png",
+    "defaultMarket": "xaut-usdt",
+    "markets": [
+      {
+        "id": "xaut-usdt",
+        "base": "XAUt",
+        "quote": "USDT",
+        "network": "Ethereum",
+        "href": "/earn/xaut/usdt"
+      }
+    ]
+  },
+  {
+    "slug": "paxg",
+    "name": "Pax Gold",
+    "aliases": [
+      "PAXG",
+      "Pax Gold"
+    ],
+    "category": "gold",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-paxg.png",
+    "defaultMarket": "paxg",
+    "markets": [
+      {
+        "id": "paxg",
+        "base": "PAXG",
+        "quote": "USDC",
+        "network": "Ethereum",
+        "href": "/earn/paxg/usdc"
+      }
+    ]
+  },
+  {
+    "slug": "gld",
+    "name": "tokenized GLD",
+    "aliases": [
+      "GLD",
+      "tokenized GLD"
+    ],
+    "category": "gold",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-gld.png",
+    "defaultMarket": "gld-rh",
+    "markets": [
+      {
+        "id": "gld-rh",
+        "base": "GLD",
+        "quote": "USDG",
+        "network": "Robinhood Chain",
+        "href": "/earn/gld/usdg"
+      }
+    ]
+  },
+  {
+    "slug": "ant",
+    "name": "tokenized Anthropic",
+    "aliases": [
+      "ANT",
+      "tokenized Anthropic"
+    ],
+    "category": "stocks",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-ant.png",
+    "defaultMarket": "ant-rh",
+    "markets": [
+      {
+        "id": "ant-rh",
+        "base": "ANT",
+        "quote": "USDG",
+        "network": "Robinhood Chain",
+        "href": "/earn/ant/usdg"
+      }
+    ]
+  },
+  {
+    "slug": "spcx",
+    "name": "tokenized SpaceX",
+    "aliases": [
+      "SPCX",
+      "tokenized SpaceX",
+      "wSPCXx"
+    ],
+    "category": "stocks",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-spcx.png",
+    "defaultMarket": "spcx-rh",
+    "markets": [
+      {
+        "id": "spcx-rh",
+        "base": "SPCX",
+        "quote": "USDG",
+        "network": "Robinhood Chain",
+        "href": "/earn/spcx/usdg"
+      },
+      {
+        "id": "wspcxx-ink",
+        "base": "wSPCXx",
+        "quote": "USDG",
+        "network": "Ink",
+        "href": "/earn/wspcxx/usdg"
+      }
+    ]
+  },
+  {
+    "slug": "nvda",
+    "name": "tokenized NVIDIA",
+    "aliases": [
+      "NVDA",
+      "tokenized NVIDIA",
+      "wNVDAx"
+    ],
+    "category": "stocks",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-nvda.png",
+    "defaultMarket": "nvda-rh",
+    "markets": [
+      {
+        "id": "nvda-rh",
+        "base": "NVDA",
+        "quote": "USDG",
+        "network": "Robinhood Chain",
+        "href": "/earn/nvda/usdg"
+      },
+      {
+        "id": "wnvdax-ink",
+        "base": "wNVDAx",
+        "quote": "USDG",
+        "network": "Ink",
+        "href": "/earn/wnvdax/usdg"
+      }
+    ]
+  },
+  {
+    "slug": "tsla",
+    "name": "tokenized Tesla",
+    "aliases": [
+      "TSLA",
+      "tokenized Tesla",
+      "wTSLAx"
+    ],
+    "category": "stocks",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-tsla.png",
+    "defaultMarket": "tsla-rh",
+    "markets": [
+      {
+        "id": "tsla-rh",
+        "base": "TSLA",
+        "quote": "USDG",
+        "network": "Robinhood Chain",
+        "href": "/earn/tsla/usdg"
+      },
+      {
+        "id": "wtslax-ink",
+        "base": "wTSLAx",
+        "quote": "USDG",
+        "network": "Ink",
+        "href": "/earn/wtslax/usdg"
+      }
+    ]
+  },
+  {
+    "slug": "aapl",
+    "name": "tokenized Apple",
+    "aliases": [
+      "AAPL",
+      "tokenized Apple",
+      "wAAPLx"
+    ],
+    "category": "stocks",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-aapl.png",
+    "defaultMarket": "aapl-rh",
+    "markets": [
+      {
+        "id": "aapl-rh",
+        "base": "AAPL",
+        "quote": "USDG",
+        "network": "Robinhood Chain",
+        "href": "/earn/aapl/usdg"
+      },
+      {
+        "id": "waaplx-ink",
+        "base": "wAAPLx",
+        "quote": "USDG",
+        "network": "Ink",
+        "href": "/earn/waaplx/usdg"
+      }
+    ]
+  },
+  {
+    "slug": "googl",
+    "name": "tokenized Alphabet Class A",
+    "aliases": [
+      "GOOGL",
+      "tokenized Alphabet Class A"
+    ],
+    "category": "stocks",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-googl.png",
+    "defaultMarket": "googl-rh",
+    "markets": [
+      {
+        "id": "googl-rh",
+        "base": "GOOGL",
+        "quote": "USDG",
+        "network": "Robinhood Chain",
+        "href": "/earn/googl/usdg"
+      }
+    ]
+  },
+  {
+    "slug": "amzn",
+    "name": "tokenized Amazon",
+    "aliases": [
+      "AMZN",
+      "tokenized Amazon"
+    ],
+    "category": "stocks",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-amzn.png",
+    "defaultMarket": "amzn-rh",
+    "markets": [
+      {
+        "id": "amzn-rh",
+        "base": "AMZN",
+        "quote": "USDG",
+        "network": "Robinhood Chain",
+        "href": "/earn/amzn/usdg"
+      }
+    ]
+  },
+  {
+    "slug": "ttwo",
+    "name": "tokenized Take-Two",
+    "aliases": [
+      "TTWO",
+      "tokenized Take-Two"
+    ],
+    "category": "stocks",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-ttwo.png",
+    "defaultMarket": "ttwo-rh",
+    "markets": [
+      {
+        "id": "ttwo-rh",
+        "base": "TTWO",
+        "quote": "USDG",
+        "network": "Robinhood Chain",
+        "href": "/earn/ttwo/usdg"
+      }
+    ]
+  },
+  {
+    "slug": "pltr",
+    "name": "tokenized Palantir",
+    "aliases": [
+      "PLTR",
+      "tokenized Palantir",
+      "wPLTRx"
+    ],
+    "category": "stocks",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-pltr.png",
+    "defaultMarket": "wpltrx-ink",
+    "markets": [
+      {
+        "id": "wpltrx-ink",
+        "base": "wPLTRx",
+        "quote": "USDG",
+        "network": "Ink",
+        "href": "/earn/wpltrx/usdg"
+      }
+    ]
+  },
+  {
+    "slug": "nflx",
+    "name": "tokenized Netflix",
+    "aliases": [
+      "NFLX",
+      "tokenized Netflix",
+      "wNFLXx"
+    ],
+    "category": "stocks",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-nflx.png",
+    "defaultMarket": "wnflxx-ink",
+    "markets": [
+      {
+        "id": "wnflxx-ink",
+        "base": "wNFLXx",
+        "quote": "USDG",
+        "network": "Ink",
+        "href": "/earn/wnflxx/usdg"
+      }
+    ]
+  },
+  {
+    "slug": "spy",
+    "name": "tokenized SPY",
+    "aliases": [
+      "SPY",
+      "tokenized SPY",
+      "wSPYx"
+    ],
+    "category": "etfs",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-spy.png",
+    "defaultMarket": "spy",
+    "markets": [
+      {
+        "id": "spy",
+        "base": "SPY",
+        "quote": "USDG",
+        "network": "Robinhood Chain",
+        "href": "/earn/spy/usdg"
+      },
+      {
+        "id": "wspyx-ink",
+        "base": "wSPYx",
+        "quote": "USDG",
+        "network": "Ink",
+        "href": "/earn/wspyx/usdg"
+      }
+    ]
+  },
+  {
+    "slug": "qqq",
+    "name": "tokenized QQQ",
+    "aliases": [
+      "QQQ",
+      "tokenized QQQ",
+      "wQQQx"
+    ],
+    "category": "etfs",
+    "featuredRank": null,
+    "status": "draft",
+    "image": "/img/earn-qqq.png",
+    "defaultMarket": "qqq-rh",
+    "markets": [
+      {
+        "id": "qqq-rh",
+        "base": "QQQ",
+        "quote": "USDG",
+        "network": "Robinhood Chain",
+        "href": "/earn/qqq/usdg"
+      },
+      {
+        "id": "wqqqx-ink",
+        "base": "wQQQx",
+        "quote": "USDG",
+        "network": "Ink",
+        "href": "/earn/wqqqx/usdg"
+      }
+    ]
+  }
+]

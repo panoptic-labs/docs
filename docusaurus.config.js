@@ -6,6 +6,7 @@ const darkCodeTheme = require("prism-react-renderer/themes/shadesOfPurple");
 
 const { siteGraph, serializeJsonLd } = require("./src/data/entities.cjs");
 
+
 const math = require("remark-math");
 const katex = require("rehype-katex");
 
@@ -15,6 +16,7 @@ const config = {
   tagline: "The Panoptic Protocol",
   url: "https://panoptic.xyz",
   baseUrl: "/",
+  customFields: { earnAppOrigin: new URL(process.env.EARN_APP_ORIGIN || "https://app.panoptic.xyz").origin },
   onBrokenLinks: "throw",
   onBrokenMarkdownLinks: "warn",
   favicon: "img/favicon.ico",
@@ -249,7 +251,8 @@ const config = {
         theme: {
           customCss: require.resolve("./src/css/custom.css"),
         },
-        gtag: {
+        sitemap: { ignorePatterns: ["/earn", "/earn/**"] },
+        gtag: process.env.DISABLE_DOCS_ANALYTICS === "true" || process.env.VERCEL_ENV === "preview" ? false : {
           trackingID: "G-L8XETHMC9F",
           anonymizeIP: true,
         },
@@ -267,6 +270,7 @@ const config = {
 
 
   plugins: [
+    require.resolve("./plugins/earn-image.cjs"),
     require.resolve('./plugins/external-fonts.cjs'),
     // "@docusaurus-terminology/parser",
 

@@ -6,7 +6,14 @@ const home = load(
   await readFile(new URL("../build/index.html", import.meta.url), "utf8"),
 );
 const headline = home(".hero-content h1");
-assert.ok(headline.text().trim(), "Homepage headline must be server-rendered");
+assert.equal(headline.length, 1);
+assert.match(headline.text(), /earn yield/i);
+assert.equal(home('.hero-content a[href="/earn"]').length, 1);
+assert.equal(
+  home('.hero-preview section a[href^="/earn/"]').length,
+  1,
+  "Homepage must offer a fallback when the simulator cannot load",
+);
 for (const element of headline.parents().addBack().toArray()) {
   assert.doesNotMatch(
     home(element).attr("style") ?? "",
@@ -107,3 +114,168 @@ for (const match of source.matchAll(/\[[^\]]+\]\((https:\/\/[^)]+)\)/g)) {
 console.log(
   `Verified llms.txt and ${checked} built documentation destinations.`,
 );
+
+const assets = JSON.parse(
+  await readFile(new URL("../src/data/earn-assets.json", import.meta.url)),
+);
+const sitemapText = await readFile(
+  new URL("../build/sitemap.xml", import.meta.url),
+  "utf8",
+);
+const headings = new Set();
+const descriptions = new Set();
+assert.equal(assets.length, 34);
+assert.equal(assets.flatMap((asset) => asset.markets).length, 53);
+for (const asset of assets) {
+  const route = "/earn/" + asset.slug;
+  const canonical = "https://panoptic.xyz" + route;
+  const page = load(
+    await readFile(
+      new URL("../build" + route + "/index.html", import.meta.url),
+    ),
+  );
+  const market = asset.markets.find((item) => item.id === asset.defaultMarket);
+  assert.equal(page("h1").length, 1, route);
+  const heading = page("h1").text();
+  const description = page('meta[name="description"]').attr("content");
+  assert.ok(heading && !headings.has(heading), route);
+  assert.ok(description && !descriptions.has(description), route);
+  headings.add(heading);
+  descriptions.add(description);
+  assert.equal(page('link[rel="canonical"]').attr("href"), canonical);
+  if (asset.status === "draft") {
+    assert.match(page('meta[name="robots"]').attr("content"), /noindex/);
+    assert.ok(!sitemapText.includes(canonical + "<"));
+  }
+  assert.equal(page("main details").length, 3);
+  for (const answer of page("main details").toArray()) {
+    assert.ok(page(answer).find("p").text().trim());
+  }
+  for (const item of asset.markets) {
+    assert.ok(
+      page("main li")
+        .text()
+        .includes(item.base + "/" + item.quote + " on " + item.network),
+      item.id,
+    );
+  }
+  assert.equal(page(`main a[href$="${market.href}"]`).length, 1);
+  assert.equal(page('main a[href="#method"]').length, 1);
+  assert.equal(page("#method").length, 1);
+  assert.equal(
+    page('meta[property="og:image"]').attr("content"),
+    "https://panoptic.xyz" + asset.image,
+  );
+  const image = await readFile(
+    new URL("../build" + asset.image, import.meta.url),
+  );
+  assert.equal(image.readUInt32BE(16), 1200);
+  assert.equal(image.readUInt32BE(20), 630);
+  verifyEarnMetadata(page, canonical);
+}
+
+function verifyEarnMetadata(page, canonical) {
+  assert.equal(page('link[rel="canonical"]').length, 1, canonical);
+  assert.equal(page('meta[property="og:url"]').attr("content"), canonical);
+  assert.equal(page("title").length, 1);
+  assert.equal(
+    page('meta[property="og:title"]').attr("content"),
+    page("title").text(),
+  );
+  const image = page('meta[property="og:image"]').attr("content");
+  assert.ok(image.startsWith("https://panoptic.xyz/img/"), canonical);
+  assert.equal(page('meta[name="twitter:image"]').attr("content"), image);
+  assert.ok(page('meta[property="og:image:alt"]').attr("content"));
+  assert.ok(page('meta[name="twitter:image:alt"]').attr("content"));
+  assert.ok(page('nav[aria-label="Breadcrumb"] [aria-current="page"]').length);
+  if (!canonical.endsWith("/methodology")) {
+    assert.ok(page('main a[href="/earn/methodology"]').length, canonical);
+  }
+  const graph = page('script[type="application/ld+json"]')
+    .toArray()
+    .flatMap((element) => JSON.parse(page(element).html())["@graph"] ?? []);
+  const web = graph.find((item) => item["@type"] === "WebPage");
+  const crumbs = graph.find((item) => item["@type"] === "BreadcrumbList");
+  assert.equal(web.url, canonical);
+  assert.equal(web.image, image);
+  assert.equal(
+    web.description,
+    page('meta[name="description"]').attr("content"),
+  );
+  assert.equal(web.breadcrumb["@id"], crumbs["@id"]);
+  assert.equal(crumbs.itemListElement.at(-1).item, canonical);
+  assert.deepEqual(
+    crumbs.itemListElement.map((item) => item.name),
+    page('nav[aria-label="Breadcrumb"] a, nav[aria-label="Breadcrumb"] span')
+      .toArray()
+      .map((element) => page(element).text()),
+  );
+}
+console.log(`Verified ${assets.length} static Earn pages and market links.`);
+
+const guides = JSON.parse(
+  await readFile(new URL("../src/data/earn-guides.json", import.meta.url)),
+);
+assert.equal(guides.filter((guide) => guide.network).length, 7);
+assert.equal(guides.length, 12);
+const readEarn = async (route) => {
+  const html = new URL("../build" + route + "/index.html", import.meta.url);
+  const page = load(await readFile(html));
+  assert.equal(page("h1").length, 1, route);
+  assert.equal(
+    page('link[rel="canonical"]').attr("href"),
+    "https://panoptic.xyz" + route,
+  );
+  assert.match(page('meta[name="robots"]').attr("content"), /noindex/);
+  assert.equal(
+    page("header .header__nav, header .mobile-button").length,
+    0,
+    route,
+  );
+  if (route !== "/earn") {
+    assert.ok(
+      page('nav[aria-label="Breadcrumb"] a[href="/earn"]').length,
+      route,
+    );
+  }
+  verifyEarnMetadata(page, "https://panoptic.xyz" + route);
+  return page;
+};
+assert.doesNotMatch(sitemapText, /panoptic\.xyz\/earn(?:\/|<)/);
+const landing = await readEarn("/earn");
+assert.equal(landing("main details").length, 3);
+assert.equal(landing("main dl").length, 4);
+for (const asset of assets) {
+  assert.equal(landing(`#directory a[href="/earn/${asset.slug}"]`).length, 1);
+}
+for (const guide of guides) {
+  const path = (guide.network ? "/earn/network/" : "/earn/") + guide.slug;
+  assert.equal(landing(`main a[href="${path}"]`).length, 1);
+  const page = await readEarn(path);
+  assert.equal(page("h1").text(), guide.question);
+  const expected = assets.flatMap((asset) =>
+    asset.markets
+      .filter((item) =>
+        guide.network
+          ? item.network === guide.name
+          : asset.category === guide.slug,
+      )
+      .map(
+        (item) =>
+          "/earn/" +
+          asset.slug +
+          (item.id === asset.defaultMarket ? "" : "?market=" + item.id),
+      ),
+  );
+  assert.ok(expected.length, path);
+  for (const href of expected) {
+    assert.equal(page(`main a[href="${href}"]`).length, 1, path + " " + href);
+  }
+}
+console.log("Verified Earn directory, guide coverage and draft exclusion.");
+
+const method = await readEarn("/earn/methodology");
+assert.match(method("main").text(), /101\.4% In-range APR/);
+assert.ok(method('main a[href="/earn"]').length);
+assert.ok(method('main a[href="/earn/hype"]').length);
+console.log("Verified methodology and metadata for all 48 Earn routes.");

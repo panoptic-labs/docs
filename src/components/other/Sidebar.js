@@ -55,6 +55,7 @@ const Sidebar = ({ isOpenedSidebar, onClose, onToggle }) => {
         })}
       >
         <div className="sidebar__nav__links">
+          <Link to="/earn" onClick={onClose} className="sidebar__nav__link">Earn</Link>
           <Link to="/docs/intro" className="sidebar__nav__link">
             Docs
           </Link>
