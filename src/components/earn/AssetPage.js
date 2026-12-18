@@ -1,4 +1,5 @@
 import React from "react";
+import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import useIsBrowser from "@docusaurus/useIsBrowser";
 import Link from "@docusaurus/Link";
 import EarnLayout from "./EarnLayout";
@@ -15,6 +16,7 @@ import guides from "../../data/earn-guides.json";
 export default function AssetPage() {
   const { pathname, search } = useLocation();
   const history = useHistory();
+  const { siteConfig } = useDocusaurusContext();
   const asset = assets.find((item) => pathname.replace(/\/$/, "") === "/earn/" + item.slug);
   if (!asset) throw new Error("Unknown Earn route");
   const requested = useIsBrowser() ? new URLSearchParams(search).get("market") : null;
@@ -76,6 +78,17 @@ export default function AssetPage() {
               {asset.slug === "hype" && <a href="https://uniscan.xyz/token/0x15D0e0c55a3E7eE67152aD7E89acf164253Ff68d">Verify HYPE on Uniscan ↗</a>}
             </section>
         </div>
+        <section className={styles.questions}>
+          <h2>Can I trade {symbol} options?</h2>
+          <p>
+            Yes. You can buy or sell perpetual calls and puts on {label(market)}.
+            Earn lets you sell a covered call against {market.base} you hold. In Trade, you can
+            choose your own strikes and combine multiple options in one position.
+          </p>
+          <a href={siteConfig.customFields.earnAppOrigin + market.tradeHref}>
+            Trade {symbol} options ↗
+          </a>
+        </section>
         <section className={styles.questions}>
           <h2>Questions about earning on {symbol}</h2>
           {copy.questions.map(([question, answer]) => (

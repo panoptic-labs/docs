@@ -9,10 +9,21 @@ const headline = home(".hero-content h1");
 assert.equal(headline.length, 1);
 assert.match(headline.text(), /earn yield/i);
 assert.equal(home('.hero-content a[href="/earn"]').length, 1);
+const appOrigin = new URL(
+  process.env.EARN_APP_ORIGIN || "https://app.panoptic.xyz",
+).origin;
+const simulator = home(".hero-preview iframe");
+assert.equal(simulator.length, 1);
+assert.equal(simulator.attr("loading"), "eager");
+const preview = new URL(simulator.attr("src"));
+assert.equal(preview.origin, appOrigin);
+assert.equal(preview.pathname, "/earn-preview/index.html");
+assert.equal(preview.searchParams.get("market"), "hype-unichain");
+assert.equal(preview.searchParams.get("action"), "explore");
+assert.ok(home(`head link[rel="preconnect"][href="${appOrigin}"]`).length);
 assert.equal(
-  home('.hero-preview section a[href^="/earn/"]').length,
-  1,
-  "Homepage must offer a fallback when the simulator cannot load",
+  home(".hero-preview section a").attr("href"),
+  appOrigin + "/earn/hype/usdc",
 );
 for (const element of headline.parents().addBack().toArray()) {
   assert.doesNotMatch(
@@ -122,6 +133,7 @@ const sitemapText = await readFile(
   new URL("../build/sitemap.xml", import.meta.url),
   "utf8",
 );
+const tradeLinks = new Set();
 const headings = new Set();
 const descriptions = new Set();
 assert.equal(assets.length, 34);
@@ -143,15 +155,28 @@ for (const asset of assets) {
   headings.add(heading);
   descriptions.add(description);
   assert.equal(page('link[rel="canonical"]').attr("href"), canonical);
-  if (asset.status === "draft") {
-    assert.match(page('meta[name="robots"]').attr("content"), /noindex/);
-    assert.ok(!sitemapText.includes(canonical + "<"));
-  }
+  const question = `Can I trade ${asset.slug.toUpperCase()} options?`;
+  const options = page("main h2").filter(
+    (_, heading) => page(heading).text() === question,
+  );
+  assert.equal(options.length, 1, route);
+  assert.equal(
+    options.parent().find("a").attr("href"),
+    appOrigin + market.tradeHref,
+  );
   assert.equal(page("main details").length, 3);
   for (const answer of page("main details").toArray()) {
     assert.ok(page(answer).find("p").text().trim());
   }
   for (const item of asset.markets) {
+    const chain = item.network.replace(/ Chain$/, "").toLowerCase();
+    const trade = new URL(item.tradeHref, appOrigin);
+    assert.equal(trade.origin, appOrigin);
+    assert.equal(trade.pathname, `/trade/${chain}/`, item.id);
+    assert.match(trade.searchParams.get("tokenId"), /^0x[0-9a-f]{1,16}$/i);
+    assert.match(trade.searchParams.get("pp"), /^0x[0-9a-f]{40}$/i);
+    assert.ok(!tradeLinks.has(trade.href), item.id);
+    tradeLinks.add(trade.href);
     assert.ok(
       page("main li")
         .text()
@@ -175,6 +200,15 @@ for (const asset of assets) {
 }
 
 function verifyEarnMetadata(page, canonical) {
+  assert.ok(sitemapText.includes(`<loc>${canonical}</loc>`), canonical);
+  for (const meta of page(
+    'meta[name="robots"], meta[name="googlebot"]',
+  ).toArray()) {
+    assert.doesNotMatch(
+      page(meta).attr("content") ?? "",
+      /noindex|nofollow|none/i,
+    );
+  }
   assert.equal(page('link[rel="canonical"]').length, 1, canonical);
   assert.equal(page('meta[property="og:url"]').attr("content"), canonical);
   assert.equal(page("title").length, 1);
@@ -226,7 +260,6 @@ const readEarn = async (route) => {
     page('link[rel="canonical"]').attr("href"),
     "https://panoptic.xyz" + route,
   );
-  assert.match(page('meta[name="robots"]').attr("content"), /noindex/);
   assert.equal(
     page("header .header__nav, header .mobile-button").length,
     0,
@@ -241,7 +274,6 @@ const readEarn = async (route) => {
   verifyEarnMetadata(page, "https://panoptic.xyz" + route);
   return page;
 };
-assert.doesNotMatch(sitemapText, /panoptic\.xyz\/earn(?:\/|<)/);
 const landing = await readEarn("/earn");
 assert.equal(landing("main details").length, 3);
 assert.equal(landing("main dl").length, 4);
@@ -272,7 +304,7 @@ for (const guide of guides) {
     assert.equal(page(`main a[href="${href}"]`).length, 1, path + " " + href);
   }
 }
-console.log("Verified Earn directory, guide coverage and draft exclusion.");
+console.log("Verified Earn directory, guide coverage and sitemap inclusion.");
 
 const method = await readEarn("/earn/methodology");
 assert.match(method("main").text(), /101\.4% In-range APR/);

@@ -1,7 +1,6 @@
 export const hype = {
   slug: "hype",
   market: "hype-unichain",
-  status: "draft",
   title: "Earn on HYPE with perpetual covered calls",
   description:
     "Preview HYPE covered calls on Unichain. Choose a HYPE/USDC selling range, check the estimated in-range APR and see what happens if HYPE rallies.",

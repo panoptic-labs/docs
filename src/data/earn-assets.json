@@ -10,7 +10,6 @@
     ],
     "category": "crypto",
     "featuredRank": 2,
-    "status": "draft",
     "image": "/img/earn-btc.png",
     "defaultMarket": "wbtc",
     "markets": [
@@ -19,42 +18,48 @@
         "base": "WBTC",
         "quote": "USDC",
         "network": "Ethereum",
-        "href": "/earn/wbtc/usdc"
+        "href": "/earn/wbtc/usdc",
+        "tradeHref": "/trade/ethereum/?tokenId=0x3c0899ac8ca708&pp=0x00000000021490c0fa95da20d90304747f22fddb"
       },
       {
         "id": "cbbtc",
         "base": "cbBTC",
         "quote": "USDC",
         "network": "Ethereum",
-        "href": "/earn/cbbtc/usdc"
+        "href": "/earn/cbbtc/usdc",
+        "tradeHref": "/trade/ethereum/?tokenId=0x3c0897971109bb&pp=0x0000000005ba2eaa727823f6ab92d148a7ef6c42"
       },
       {
         "id": "cbbtc-base",
         "base": "cbBTC",
         "quote": "USDC",
         "network": "Base",
-        "href": "/earn/cbbtc/usdc?chain=base"
+        "href": "/earn/cbbtc/usdc?chain=base",
+        "tradeHref": "/trade/base/?tokenId=0xa08fbb6eed8e7&pp=0x00000000000655a71461d043b72c359f0a8f2124"
       },
       {
         "id": "wbtc-arbitrum",
         "base": "WBTC",
         "quote": "USDC",
         "network": "Arbitrum",
-        "href": "/earn/wbtc/usdc?chain=arbitrum"
+        "href": "/earn/wbtc/usdc?chain=arbitrum",
+        "tradeHref": "/trade/arbitrum/?tokenId=0xa080e4831319a&pp=0x00000000004de2144ffc46c27e3b4c48a272264f"
       },
       {
         "id": "wbtc-eth",
         "base": "WBTC",
         "quote": "WETH",
         "network": "Ethereum",
-        "href": "/earn/wbtc/eth"
+        "href": "/earn/wbtc/eth",
+        "tradeHref": "/trade/ethereum/?tokenId=0xa084585fe7722&pp=0x00000000011bdfc131195459d9880cee7442f6e9"
       },
       {
         "id": "cbbtc-eth-base",
         "base": "cbBTC",
         "quote": "WETH",
         "network": "Base",
-        "href": "/earn/cbbtc/eth"
+        "href": "/earn/cbbtc/eth",
+        "tradeHref": "/trade/base/?tokenId=0xa087aea2e8a38&pp=0x00000000000f4ad996739b7d0bdfc29aeb2f6fcf"
       }
     ]
   },
@@ -68,7 +73,6 @@
     ],
     "category": "crypto",
     "featuredRank": 3,
-    "status": "draft",
     "image": "/img/earn-eth.png",
     "defaultMarket": "eth",
     "markets": [
@@ -77,21 +81,24 @@
         "base": "WETH",
         "quote": "USDC",
         "network": "Ethereum",
-        "href": "/earn/eth/usdc"
+        "href": "/earn/eth/usdc",
+        "tradeHref": "/trade/ethereum/?tokenId=0xa0888e6a0c2dd&pp=0x00000000000e98f6c5ae16835badf2f7cc0d49d7"
       },
       {
         "id": "eth-base",
         "base": "WETH",
         "quote": "USDC",
         "network": "Base",
-        "href": "/earn/eth/usdc?chain=base"
+        "href": "/earn/eth/usdc?chain=base",
+        "tradeHref": "/trade/base/?tokenId=0xa08d0b53d9277&pp=0x0000000000026f4aa385892c58d4490403fb7432"
       },
       {
         "id": "eth-arbitrum",
         "base": "WETH",
         "quote": "USDC",
         "network": "Arbitrum",
-        "href": "/earn/eth/usdc?chain=arbitrum"
+        "href": "/earn/eth/usdc?chain=arbitrum",
+        "tradeHref": "/trade/arbitrum/?tokenId=0xa08c6962004f4&pp=0x000000000051eb1561b53edd1a7e5bf2a5a9848e"
       }
     ]
   },
@@ -105,7 +112,6 @@
     ],
     "category": "crypto",
     "featuredRank": 4,
-    "status": "draft",
     "image": "/img/earn-zec.png",
     "defaultMarket": "cbzec-base",
     "markets": [
@@ -114,7 +120,8 @@
         "base": "cbZEC",
         "quote": "USDC",
         "network": "Base",
-        "href": "/earn/cbzec/usdc"
+        "href": "/earn/cbzec/usdc",
+        "tradeHref": "/trade/base/?tokenId=0xc808824ed9d2f9&pp=0x0000000000686c1fb2bda47ceaafc03ab24fa898"
       }
     ]
   },
@@ -127,7 +134,6 @@
     ],
     "category": "crypto",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-sol.png",
     "defaultMarket": "sol-eth",
     "markets": [
@@ -136,7 +142,8 @@
         "base": "SOL",
         "quote": "WETH",
         "network": "Ethereum",
-        "href": "/earn/sol/eth"
+        "href": "/earn/sol/eth",
+        "tradeHref": "/trade/ethereum/?tokenId=0x3c08127452f3f9&pp=0x000000000a246179f145eade8556c7fa3dd5c131"
       }
     ]
   },
@@ -149,7 +156,6 @@
     ],
     "category": "crypto",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-bnb.png",
     "defaultMarket": "wbnb-bnb",
     "markets": [
@@ -158,14 +164,16 @@
         "base": "WBNB",
         "quote": "USDT",
         "network": "BNB Chain",
-        "href": "/earn/wbnb/usdt"
+        "href": "/earn/wbnb/usdt",
+        "tradeHref": "/trade/bnb/?tokenId=0xa086fe9e9de56&pp=0x00000000001d2e81c7ca4fa0cd24f3268f19d165"
       },
       {
         "id": "wbnb-eth-bnb",
         "base": "WBNB",
         "quote": "ETH",
         "network": "BNB Chain",
-        "href": "/earn/wbnb/eth"
+        "href": "/earn/wbnb/eth",
+        "tradeHref": "/trade/bnb/?tokenId=0xa080f338ec12d&pp=0x0000000000b4779adb02be0d335737bfdcadd9b2"
       }
     ]
   },
@@ -177,7 +185,6 @@
     ],
     "category": "crypto",
     "featuredRank": 1,
-    "status": "draft",
     "image": "/img/earn-hype.png",
     "defaultMarket": "hype-unichain",
     "markets": [
@@ -186,7 +193,8 @@
         "base": "HYPE",
         "quote": "USDC",
         "network": "Unichain",
-        "href": "/earn/hype/usdc"
+        "href": "/earn/hype/usdc",
+        "tradeHref": "/trade/unichain/?tokenId=0x3c085d3e7f5da3&pp=0x00000000008a1267fdbd2efa663a935eacb1889d"
       }
     ]
   },
@@ -198,7 +206,6 @@
     ],
     "category": "crypto",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-near.png",
     "defaultMarket": "near",
     "markets": [
@@ -207,7 +214,8 @@
         "base": "NEAR",
         "quote": "USDC",
         "network": "Ethereum",
-        "href": "/earn/near/usdc"
+        "href": "/earn/near/usdc",
+        "tradeHref": "/trade/ethereum/?tokenId=0x3c08ee8aaa362a&pp=0x000000000003627143e013939b0f97de73a5f333"
       }
     ]
   },
@@ -220,7 +228,6 @@
     ],
     "category": "crypto",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-lit.png",
     "defaultMarket": "lit",
     "markets": [
@@ -229,7 +236,8 @@
         "base": "LIT",
         "quote": "USDC",
         "network": "Ethereum",
-        "href": "/earn/lit/usdc"
+        "href": "/earn/lit/usdc",
+        "tradeHref": "/trade/ethereum/?tokenId=0x3c086189cc00f1&pp=0x000000000110ee046b309362b10da29bb0234e21"
       }
     ]
   },
@@ -242,7 +250,6 @@
     ],
     "category": "crypto",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-vvv.png",
     "defaultMarket": "vvv-base",
     "markets": [
@@ -251,7 +258,8 @@
         "base": "VVV",
         "quote": "USDC",
         "network": "Base",
-        "href": "/earn/vvv/usdc"
+        "href": "/earn/vvv/usdc",
+        "tradeHref": "/trade/base/?tokenId=0x3c0867a11022b7&pp=0x00000000001653c88efbd5b6dc0fc4c3d1142a57"
       }
     ]
   },
@@ -264,7 +272,6 @@
     ],
     "category": "crypto",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-wprl.png",
     "defaultMarket": "wprl-usdt",
     "markets": [
@@ -273,7 +280,8 @@
         "base": "WPRL",
         "quote": "USDT",
         "network": "Ethereum",
-        "href": "/earn/wprl/usdt"
+        "href": "/earn/wprl/usdt",
+        "tradeHref": "/trade/ethereum/?tokenId=0xc80889a67c6dee&pp=0x00000000000a3e71897062a4b0b457f0f872b4b1"
       }
     ]
   },
@@ -286,7 +294,6 @@
     ],
     "category": "defi",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-arb.png",
     "defaultMarket": "arb-eth-arbitrum",
     "markets": [
@@ -295,7 +302,8 @@
         "base": "ARB",
         "quote": "WETH",
         "network": "Arbitrum",
-        "href": "/earn/arb/eth"
+        "href": "/earn/arb/eth",
+        "tradeHref": "/trade/arbitrum/?tokenId=0xa08c6f780497a&pp=0x000000000053d06b83d14e5a94a793ed6bbb07bd"
       }
     ]
   },
@@ -308,7 +316,6 @@
     ],
     "category": "defi",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-link.png",
     "defaultMarket": "link",
     "markets": [
@@ -317,14 +324,16 @@
         "base": "LINK",
         "quote": "USDC",
         "network": "Ethereum",
-        "href": "/earn/link/usdc"
+        "href": "/earn/link/usdc",
+        "tradeHref": "/trade/ethereum/?tokenId=0x3c08fad57d2039&pp=0x0000000002df76189c15f0f881eb15b972d1da3c"
       },
       {
         "id": "link-eth",
         "base": "LINK",
         "quote": "WETH",
         "network": "Ethereum",
-        "href": "/earn/link/eth"
+        "href": "/earn/link/eth",
+        "tradeHref": "/trade/ethereum/?tokenId=0x3c08a6cc3c2531&pp=0x000000000f6188975b7581c80c79ea57c16a6a82"
       }
     ]
   },
@@ -337,7 +346,6 @@
     ],
     "category": "defi",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-uni.png",
     "defaultMarket": "uni",
     "markets": [
@@ -346,14 +354,16 @@
         "base": "UNI",
         "quote": "USDC",
         "network": "Ethereum",
-        "href": "/earn/uni/usdc"
+        "href": "/earn/uni/usdc",
+        "tradeHref": "/trade/ethereum/?tokenId=0x3c0878953c5167&pp=0x0000000003219dce0c6824f263353f8fc3bf674e"
       },
       {
         "id": "uni-eth",
         "base": "UNI",
         "quote": "WETH",
         "network": "Ethereum",
-        "href": "/earn/uni/eth"
+        "href": "/earn/uni/eth",
+        "tradeHref": "/trade/ethereum/?tokenId=0x3c081d42064fc4&pp=0x0000000002dfe0c25b0701dc98fe50c54c32dbb9"
       }
     ]
   },
@@ -366,7 +376,6 @@
     ],
     "category": "defi",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-aave.png",
     "defaultMarket": "aave",
     "markets": [
@@ -375,14 +384,16 @@
         "base": "AAVE",
         "quote": "USDC",
         "network": "Ethereum",
-        "href": "/earn/aave/usdc"
+        "href": "/earn/aave/usdc",
+        "tradeHref": "/trade/ethereum/?tokenId=0x3c085b9fa97ef8&pp=0x000000000d616943403986e659b22f5a863d5cde"
       },
       {
         "id": "aave-eth",
         "base": "AAVE",
         "quote": "WETH",
         "network": "Ethereum",
-        "href": "/earn/aave/eth"
+        "href": "/earn/aave/eth",
+        "tradeHref": "/trade/ethereum/?tokenId=0x3c085ab53ee1d5&pp=0x000000000aa2fdbe9f3b865763233052a9fbe34a"
       }
     ]
   },
@@ -395,7 +406,6 @@
     ],
     "category": "defi",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-ena.png",
     "defaultMarket": "ena-eth",
     "markets": [
@@ -404,7 +414,8 @@
         "base": "ENA",
         "quote": "WETH",
         "network": "Ethereum",
-        "href": "/earn/ena/eth"
+        "href": "/earn/ena/eth",
+        "tradeHref": "/trade/ethereum/?tokenId=0x3c08c3db44adc1&pp=0x0000000000496d54c46d57905c3bb393ed4c2af7"
       }
     ]
   },
@@ -417,7 +428,6 @@
     ],
     "category": "defi",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-pendle.png",
     "defaultMarket": "pendle-eth",
     "markets": [
@@ -426,14 +436,16 @@
         "base": "PENDLE",
         "quote": "WETH",
         "network": "Ethereum",
-        "href": "/earn/pendle/eth"
+        "href": "/earn/pendle/eth",
+        "tradeHref": "/trade/ethereum/?tokenId=0x3c0857af956d3e&pp=0x0000000008492bf0f20530889590a52b1a9c249a"
       },
       {
         "id": "pendle-eth-arbitrum",
         "base": "PENDLE",
         "quote": "WETH",
         "network": "Arbitrum",
-        "href": "/earn/pendle/eth?chain=arbitrum"
+        "href": "/earn/pendle/eth?chain=arbitrum",
+        "tradeHref": "/trade/arbitrum/?tokenId=0x3c08dbaeb7f0df&pp=0x000000000044a64e3a523014b5b7266c1b6d5574"
       }
     ]
   },
@@ -446,7 +458,6 @@
     ],
     "category": "defi",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-morpho.png",
     "defaultMarket": "morpho-eth-base",
     "markets": [
@@ -455,7 +466,8 @@
         "base": "MORPHO",
         "quote": "WETH",
         "network": "Base",
-        "href": "/earn/morpho/eth"
+        "href": "/earn/morpho/eth",
+        "tradeHref": "/trade/base/?tokenId=0x3c082f42df4af5&pp=0x0000000000fe3941dd596456733d674f9afc6b16"
       }
     ]
   },
@@ -468,7 +480,6 @@
     ],
     "category": "defi",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-eigen.png",
     "defaultMarket": "eigen",
     "markets": [
@@ -477,7 +488,8 @@
         "base": "EIGEN",
         "quote": "USDC",
         "network": "Ethereum",
-        "href": "/earn/eigen/usdc"
+        "href": "/earn/eigen/usdc",
+        "tradeHref": "/trade/ethereum/?tokenId=0xc808d640333b71&pp=0x00000000088d88956092c1eaa7f18a5c10782c53"
       }
     ]
   },
@@ -490,7 +502,6 @@
     ],
     "category": "defi",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-drv.png",
     "defaultMarket": "drv",
     "markets": [
@@ -499,14 +510,16 @@
         "base": "DRV",
         "quote": "USDC",
         "network": "Ethereum",
-        "href": "/earn/drv/usdc"
+        "href": "/earn/drv/usdc",
+        "tradeHref": "/trade/ethereum/?tokenId=0x5a08282bb1c1cc&pp=0x0000000001b08259a4ddf812b7e02ef4472ff19f"
       },
       {
         "id": "drv-base",
         "base": "DRV",
         "quote": "USDC",
         "network": "Base",
-        "href": "/earn/drv/usdc?chain=base"
+        "href": "/earn/drv/usdc?chain=base",
+        "tradeHref": "/trade/base/?tokenId=0x62088705a5f286&pp=0x0000000000041ae1561f8948aa3ca643500a4d91"
       }
     ]
   },
@@ -520,7 +533,6 @@
     ],
     "category": "gold",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-xaut.png",
     "defaultMarket": "xaut-usdt",
     "markets": [
@@ -529,7 +541,8 @@
         "base": "XAUt",
         "quote": "USDT",
         "network": "Ethereum",
-        "href": "/earn/xaut/usdt"
+        "href": "/earn/xaut/usdt",
+        "tradeHref": "/trade/ethereum/?tokenId=0xa086546055f46&pp=0x00000000040cd0356bfe4bfbdbbc72fb5810062e"
       }
     ]
   },
@@ -542,7 +555,6 @@
     ],
     "category": "gold",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-paxg.png",
     "defaultMarket": "paxg",
     "markets": [
@@ -551,7 +563,8 @@
         "base": "PAXG",
         "quote": "USDC",
         "network": "Ethereum",
-        "href": "/earn/paxg/usdc"
+        "href": "/earn/paxg/usdc",
+        "tradeHref": "/trade/ethereum/?tokenId=0xa085ae13baaef&pp=0x000000000dc1a3a2e3fbb83b73227d178be998cf"
       }
     ]
   },
@@ -564,7 +577,6 @@
     ],
     "category": "gold",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-gld.png",
     "defaultMarket": "gld-rh",
     "markets": [
@@ -573,7 +585,8 @@
         "base": "GLD",
         "quote": "USDG",
         "network": "Robinhood Chain",
-        "href": "/earn/gld/usdg"
+        "href": "/earn/gld/usdg",
+        "tradeHref": "/trade/robinhood/?tokenId=0x3c087a6a053ecc&pp=0x000000000e054d3f5f3c981085f855d32dd74555"
       }
     ]
   },
@@ -586,7 +599,6 @@
     ],
     "category": "stocks",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-ant.png",
     "defaultMarket": "ant-rh",
     "markets": [
@@ -595,7 +607,8 @@
         "base": "ANT",
         "quote": "USDG",
         "network": "Robinhood Chain",
-        "href": "/earn/ant/usdg"
+        "href": "/earn/ant/usdg",
+        "tradeHref": "/trade/robinhood/?tokenId=0xa0875ae79fd76&pp=0x0000000009e351b9ba994b4c7fa3f476cba7fbe6"
       }
     ]
   },
@@ -609,7 +622,6 @@
     ],
     "category": "stocks",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-spcx.png",
     "defaultMarket": "spcx-rh",
     "markets": [
@@ -618,14 +630,16 @@
         "base": "SPCX",
         "quote": "USDG",
         "network": "Robinhood Chain",
-        "href": "/earn/spcx/usdg"
+        "href": "/earn/spcx/usdg",
+        "tradeHref": "/trade/robinhood/?tokenId=0xa08c612843321&pp=0x0000000008b3873a1e8e20186c3ac2ca05cdc613"
       },
       {
         "id": "wspcxx-ink",
         "base": "wSPCXx",
         "quote": "USDG",
         "network": "Ink",
-        "href": "/earn/wspcxx/usdg"
+        "href": "/earn/wspcxx/usdg",
+        "tradeHref": "/trade/ink/?tokenId=0xa08df1531451f&pp=0x0000000000259e36ce737f8a7f5ef705ea6d5950"
       }
     ]
   },
@@ -639,7 +653,6 @@
     ],
     "category": "stocks",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-nvda.png",
     "defaultMarket": "nvda-rh",
     "markets": [
@@ -648,14 +661,16 @@
         "base": "NVDA",
         "quote": "USDG",
         "network": "Robinhood Chain",
-        "href": "/earn/nvda/usdg"
+        "href": "/earn/nvda/usdg",
+        "tradeHref": "/trade/robinhood/?tokenId=0xa08d4eb21209c&pp=0x0000000009def5d15f0e9488784509d317afff57"
       },
       {
         "id": "wnvdax-ink",
         "base": "wNVDAx",
         "quote": "USDG",
         "network": "Ink",
-        "href": "/earn/wnvdax/usdg"
+        "href": "/earn/wnvdax/usdg",
+        "tradeHref": "/trade/ink/?tokenId=0xa0801951ddb43&pp=0x0000000000e70059426b93f39cd47f23ed25b148"
       }
     ]
   },
@@ -669,7 +684,6 @@
     ],
     "category": "stocks",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-tsla.png",
     "defaultMarket": "tsla-rh",
     "markets": [
@@ -678,14 +692,16 @@
         "base": "TSLA",
         "quote": "USDG",
         "network": "Robinhood Chain",
-        "href": "/earn/tsla/usdg"
+        "href": "/earn/tsla/usdg",
+        "tradeHref": "/trade/robinhood/?tokenId=0x3c08f4acdaeeb7&pp=0x000000000983de3e8dee55ce6cc141cf480c20d0"
       },
       {
         "id": "wtslax-ink",
         "base": "wTSLAx",
         "quote": "USDG",
         "network": "Ink",
-        "href": "/earn/wtslax/usdg"
+        "href": "/earn/wtslax/usdg",
+        "tradeHref": "/trade/ink/?tokenId=0xa0809444cbdff&pp=0x0000000000214f35e664eeb3f5568191a1e32f57"
       }
     ]
   },
@@ -699,7 +715,6 @@
     ],
     "category": "stocks",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-aapl.png",
     "defaultMarket": "aapl-rh",
     "markets": [
@@ -708,14 +723,16 @@
         "base": "AAPL",
         "quote": "USDG",
         "network": "Robinhood Chain",
-        "href": "/earn/aapl/usdg"
+        "href": "/earn/aapl/usdg",
+        "tradeHref": "/trade/robinhood/?tokenId=0xa08aae0d815ee&pp=0x000000000a5961ec840c00e75ee9bfa3e0d6f4b3"
       },
       {
         "id": "waaplx-ink",
         "base": "wAAPLx",
         "quote": "USDG",
         "network": "Ink",
-        "href": "/earn/waaplx/usdg"
+        "href": "/earn/waaplx/usdg",
+        "tradeHref": "/trade/ink/?tokenId=0xa088986bb6839&pp=0x000000000089f98298d33a99cb1a281ee9ef6484"
       }
     ]
   },
@@ -728,7 +745,6 @@
     ],
     "category": "stocks",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-googl.png",
     "defaultMarket": "googl-rh",
     "markets": [
@@ -737,7 +753,8 @@
         "base": "GOOGL",
         "quote": "USDG",
         "network": "Robinhood Chain",
-        "href": "/earn/googl/usdg"
+        "href": "/earn/googl/usdg",
+        "tradeHref": "/trade/robinhood/?tokenId=0xa0834d0dc122c&pp=0x00000000064bc3e2adf1ef73216a6318991fded9"
       }
     ]
   },
@@ -750,7 +767,6 @@
     ],
     "category": "stocks",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-amzn.png",
     "defaultMarket": "amzn-rh",
     "markets": [
@@ -759,7 +775,8 @@
         "base": "AMZN",
         "quote": "USDG",
         "network": "Robinhood Chain",
-        "href": "/earn/amzn/usdg"
+        "href": "/earn/amzn/usdg",
+        "tradeHref": "/trade/robinhood/?tokenId=0x3c088ac92da74a&pp=0x0000000003e5ada5a9f3530ffb4fb9d3ba2d7050"
       }
     ]
   },
@@ -772,7 +789,6 @@
     ],
     "category": "stocks",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-ttwo.png",
     "defaultMarket": "ttwo-rh",
     "markets": [
@@ -781,7 +797,8 @@
         "base": "TTWO",
         "quote": "USDG",
         "network": "Robinhood Chain",
-        "href": "/earn/ttwo/usdg"
+        "href": "/earn/ttwo/usdg",
+        "tradeHref": "/trade/robinhood/?tokenId=0x3c08d9ab4b7fae&pp=0x00000000041abceb2bb49dee3bcc6c6266e0f5e5"
       }
     ]
   },
@@ -795,7 +812,6 @@
     ],
     "category": "stocks",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-pltr.png",
     "defaultMarket": "wpltrx-ink",
     "markets": [
@@ -804,7 +820,8 @@
         "base": "wPLTRx",
         "quote": "USDG",
         "network": "Ink",
-        "href": "/earn/wpltrx/usdg"
+        "href": "/earn/wpltrx/usdg",
+        "tradeHref": "/trade/ink/?tokenId=0xa08e5d0eb7705&pp=0x0000000000f445d8cf711fff80656d38f80baa7d"
       }
     ]
   },
@@ -818,7 +835,6 @@
     ],
     "category": "stocks",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-nflx.png",
     "defaultMarket": "wnflxx-ink",
     "markets": [
@@ -827,7 +843,8 @@
         "base": "wNFLXx",
         "quote": "USDG",
         "network": "Ink",
-        "href": "/earn/wnflxx/usdg"
+        "href": "/earn/wnflxx/usdg",
+        "tradeHref": "/trade/ink/?tokenId=0xa08111d25ac72&pp=0x000000000003140d87f6dc2237900d9f53b47c21"
       }
     ]
   },
@@ -841,7 +858,6 @@
     ],
     "category": "etfs",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-spy.png",
     "defaultMarket": "spy",
     "markets": [
@@ -850,14 +866,16 @@
         "base": "SPY",
         "quote": "USDG",
         "network": "Robinhood Chain",
-        "href": "/earn/spy/usdg"
+        "href": "/earn/spy/usdg",
+        "tradeHref": "/trade/robinhood/?tokenId=0x5080c4babf907&pp=0x000000000056475506823b2bedbd89f55232da40"
       },
       {
         "id": "wspyx-ink",
         "base": "wSPYx",
         "quote": "USDG",
         "network": "Ink",
-        "href": "/earn/wspyx/usdg"
+        "href": "/earn/wspyx/usdg",
+        "tradeHref": "/trade/ink/?tokenId=0xa0806fb000fe9&pp=0x0000000000bfd29b48abbdb9b2babe7fdfcbb754"
       }
     ]
   },
@@ -871,7 +889,6 @@
     ],
     "category": "etfs",
     "featuredRank": null,
-    "status": "draft",
     "image": "/img/earn-qqq.png",
     "defaultMarket": "qqq-rh",
     "markets": [
@@ -880,14 +897,16 @@
         "base": "QQQ",
         "quote": "USDG",
         "network": "Robinhood Chain",
-        "href": "/earn/qqq/usdg"
+        "href": "/earn/qqq/usdg",
+        "tradeHref": "/trade/robinhood/?tokenId=0xa08d60a5d14db&pp=0x0000000006cda78a9a08db1d672126c032aa7413"
       },
       {
         "id": "wqqqx-ink",
         "base": "wQQQx",
         "quote": "USDG",
         "network": "Ink",
-        "href": "/earn/wqqqx/usdg"
+        "href": "/earn/wqqqx/usdg",
+        "tradeHref": "/trade/ink/?tokenId=0x108f5f02f2442&pp=0x0000000000483a39845f38f06df84ee324a7e164"
       }
     ]
   }

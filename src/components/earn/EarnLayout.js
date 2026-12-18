@@ -33,7 +33,6 @@ export default function EarnLayout({ title, description, label, updated, image, 
     <Layout title={title} description={description}>
       <FloatingLogos />
       <Head>
-        <meta name="robots" content="noindex,nofollow" />
         <meta name="referrer" content="no-referrer" />
         <meta property="og:image" content={preview} />
         <meta name="twitter:image" content={preview} />

@@ -251,7 +251,6 @@ const config = {
         theme: {
           customCss: require.resolve("./src/css/custom.css"),
         },
-        sitemap: { ignorePatterns: ["/earn", "/earn/**"] },
         gtag: process.env.DISABLE_DOCS_ANALYTICS === "true" || process.env.VERCEL_ENV === "preview" ? false : {
           trackingID: "G-L8XETHMC9F",
           anonymizeIP: true,

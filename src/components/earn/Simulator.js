@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import Link from "@docusaurus/Link";
+import Head from "@docusaurus/Head";
 import { useHistory, useLocation } from "@docusaurus/router";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import assets from "../../data/earn-assets.json";
@@ -26,12 +26,6 @@ export function Simulator({ market, summaryId, onSummary }) {
   const frame = useRef(null);
   const [height, setHeight] = useState(0);
   const [request, setRequest] = useState(0);
-  const [timedOut, setTimedOut] = useState(false);
-  useEffect(() => {
-    if (!request || height) return;
-    const timer = setTimeout(() => setTimedOut(true), 8000);
-    return () => clearTimeout(timer);
-  }, [request, height]);
   const ready = height > 0;
   useEffect(() => {
     if (ready && onSummary) {
@@ -83,18 +77,21 @@ export function Simulator({ market, summaryId, onSummary }) {
         window.location.assign(target.href);
     }
     window.addEventListener("message", receive);
-    // The app can cache the HTML entry after its hashed assets have changed.
-    setRequest(Date.now());
+    // The homepage iframe can send its first height before React hydrates.
+    if (home) frame.current?.contentWindow?.postMessage({ type: "earn.measure" }, origin);
+    else setRequest(Date.now());
     return () => window.removeEventListener("message", receive);
   }, [origin, market, landing, onSummary, home, history]);
   return (
     <section className={styles.simulator} aria-label={landing ? "Covered call preview" : `Preview your ${market.base} covered call`}>
-      {request > 0 && (
+      {home && <Head><link rel="preconnect" href={origin} /></Head>}
+      {(home || request > 0) && (
         <iframe
           key={request}
+          loading="eager"
           ref={frame}
           title={landing ? "Covered call simulator" : market.base + " covered call simulator and price history"}
-          src={origin + "/earn-preview/index.html?market=" + market.id + (onSummary ? "&surface=landing&markets=" + landingIds : "") + (home ? "&action=explore" : "") + "&load=" + request}
+          src={origin + "/earn-preview/index.html?market=" + market.id + (onSummary ? "&surface=landing&markets=" + landingIds : "") + (home ? "&action=explore" : "&load=" + request)}
           sandbox="allow-scripts allow-same-origin"
           referrerPolicy="no-referrer"
           style={{ height, visibility: height ? "visible" : "hidden" }}
@@ -103,23 +100,8 @@ export function Simulator({ market, summaryId, onSummary }) {
       {!height && (
         <div className={styles.fallback}>
           <h2>Preview your {market.base} covered call</h2>
-          {request > 0 && (
-            <p role="status">
-              {timedOut ? "The simulator hasn’t loaded." : "Loading the simulator…"}
-              {timedOut && (
-                <button type="button" className="button button--secondary margin-left--sm"
-                  onClick={() => { setTimedOut(false); setRequest(Date.now()); }}>
-                  Retry simulator
-                </button>
-              )}
-            </p>
-          )}
-          <p>Enter an amount and adjust the range to compare the estimated in-range APR with the locked sell price.</p>
-          {home ? (
-            <Link to={explorePath(market.id)}>Explore Covered calls</Link>
-          ) : (
-            <a href={origin + market.href} referrerPolicy="no-referrer">Check current terms in app ↗</a>
-          )}
+          <p>Compare the estimated in-range APR and locked sell price for {label(market)}.</p>
+          <a href={origin + market.href} referrerPolicy="no-referrer">Open {market.base}/{market.quote} in Earn ↗</a>
         </div>
       )}
     </section>
