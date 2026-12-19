@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { load } from "cheerio";
+import incident from "../src/data/incident.cjs";
 
 const site = "https://panoptic.xyz";
 const organizationId = `${site}/#organization`;
@@ -44,11 +45,19 @@ async function readPage(route) {
 }
 
 const homepage = await readPage("/");
-assert.ok(homepage.$("main").text().includes(definition));
-assert.match(homepage.$("title").text(), /Perpetual Options.*Uniswap/);
+const description = incident.isEmergencyShutdown
+  ? incident.description
+  : definition;
+assert.ok(homepage.$("main").text().includes(description));
+assert.match(
+  homepage.$("title").text(),
+  incident.isEmergencyShutdown
+    ? /Panoptic Incident Update/
+    : /Perpetual Options.*Uniswap/,
+);
 assert.equal(
   homepage.$('meta[name="description"]').attr("content"),
-  definition,
+  description,
 );
 
 const about = await readPage("/about");

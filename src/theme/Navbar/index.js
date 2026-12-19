@@ -7,6 +7,22 @@ import {useWindowSize} from '@docusaurus/theme-common';
 import {useLocation} from '@docusaurus/router';
 import styles from './styles.module.css';
 import { APP_LINK } from '../../constants';
+import incident from '../../data/incident.cjs';
+
+function LaunchApp() {
+  if (incident.isEmergencyShutdown) {
+    return (
+      <button className={styles.navLaunchBtn} disabled title="The interface is temporarily disabled">
+        Launch App
+      </button>
+    );
+  }
+  return (
+    <a href={APP_LINK} className={styles.navLaunchBtn} target="_blank" rel="noopener noreferrer">
+      Launch App →
+    </a>
+  );
+}
 
 export default function Navbar({purpleMode = true}) {
   const windowSize = useWindowSize();
@@ -47,11 +63,7 @@ export default function Navbar({purpleMode = true}) {
           <SearchBar />
         </NavbarSearch>
       ) : (
-        windowSize !== 'mobile' && (
-          <a href={APP_LINK} className={styles.navLaunchBtn} target="_blank" rel="noopener noreferrer">
-            Launch App →
-          </a>
-        )
+        windowSize !== 'mobile' && <LaunchApp />
       )}
     </Header>
   );

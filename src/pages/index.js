@@ -2,6 +2,8 @@ import "@fontsource-variable/dm-sans";
 import "@fontsource/fragment-mono";
 import React from "react";
 import entities from "../data/entities.cjs";
+import incident from "../data/incident.cjs";
+import IncidentUpdate from "../components/IncidentUpdate";
 import { MotionConfig } from "framer-motion";
 
 import RecentUpdates from "../components/HomePage/RecentUpdates";
@@ -43,6 +45,8 @@ function Section({ id, tint = false, bordered = true, children }) {
 }
 
 export default function Home() {
+  if (incident.isEmergencyShutdown) return <IncidentUpdate />;
+
   return (
     <Layout
       purpleMode={false}

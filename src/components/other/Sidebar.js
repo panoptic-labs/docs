@@ -5,7 +5,7 @@ import "./Sidebar.css";
 import useResponsive from "../../hooks/useResponsive";
 import Button from "../NewHomePage/Button/Button";
 import Link from "@docusaurus/Link";
-import { APP_LINK } from "../../constants";
+import { primaryNavLink } from "../../constants";
 
 const Sidebar = ({ isOpenedSidebar, onClose, onToggle }) => {
   const { isTabletWidth } = useResponsive();
@@ -55,7 +55,9 @@ const Sidebar = ({ isOpenedSidebar, onClose, onToggle }) => {
         })}
       >
         <div className="sidebar__nav__links">
-          <Link to="/earn" onClick={onClose} className="sidebar__nav__link">Earn</Link>
+          <Link to={primaryNavLink.to} onClick={onClose} className="sidebar__nav__link">
+            {primaryNavLink.label}
+          </Link>
           <Link to="/docs/intro" className="sidebar__nav__link">
             Docs
           </Link>

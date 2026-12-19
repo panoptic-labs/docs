@@ -1,6 +1,7 @@
 const path = require("node:path");
 const sharp = require("sharp");
 const assets = require("../src/data/earn-assets.json");
+const { isEmergencyShutdown } = require("../src/data/incident.cjs");
 
 const guides = require("../src/data/earn-guides.json");
 
@@ -27,6 +28,16 @@ module.exports = function earnPages({ siteDir }) {
   return {
     name: "earn-pages",
     async contentLoaded({ actions }) {
+      function addEarnRoute(path, component) {
+        actions.addRoute({
+          path,
+          exact: true,
+          component: isEmergencyShutdown
+            ? "@site/src/components/IncidentUpdate.js"
+            : component,
+        });
+      }
+
       const routes = new Set(["/earn", "/earn/methodology"]);
       for (const guide of guides) {
         const route =
@@ -35,14 +46,12 @@ module.exports = function earnPages({ siteDir }) {
         routes.add(route);
       }
       for (const route of routes) {
-        actions.addRoute({
-          path: route,
-          exact: true,
-          component:
-            route === "/earn/methodology"
-              ? "@site/src/components/earn/Methodology.js"
-              : "@site/src/components/earn/Discovery.js",
-        });
+        addEarnRoute(
+          route,
+          route === "/earn/methodology"
+            ? "@site/src/components/earn/Methodology.js"
+            : "@site/src/components/earn/Discovery.js",
+        );
       }
       const seen = new Set(reserved);
       const markets = new Set();
@@ -57,11 +66,7 @@ module.exports = function earnPages({ siteDir }) {
           if (markets.has(item.id)) throw new Error("Duplicate " + item.id);
           markets.add(item.id);
         }
-        actions.addRoute({
-          path: "/earn/" + slug,
-          exact: true,
-          component: "@site/src/components/earn/AssetPage.js",
-        });
+        addEarnRoute("/earn/" + slug, "@site/src/components/earn/AssetPage.js");
       }
     },
     async postBuild({ outDir }) {

@@ -36,7 +36,14 @@
   white-space: nowrap;
 }
 
-.navLaunchBtn::before {
+.navLaunchBtn:disabled {
+  background: rgba(232, 224, 245, 0.08);
+  color: var(--color-text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+a.navLaunchBtn::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -47,17 +54,17 @@
   pointer-events: none;
 }
 
-.navLaunchBtn:hover {
+a.navLaunchBtn:hover {
   transform: translateY(-2px);
   color: #fff;
   text-decoration: none;
 }
 
-.navLaunchBtn:hover::before {
+a.navLaunchBtn:hover::before {
   opacity: 1;
 }
 
-.navLaunchBtn::after {
+a.navLaunchBtn::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -66,7 +73,7 @@
   transition: transform 0.6s;
 }
 
-.navLaunchBtn:hover::after {
+a.navLaunchBtn:hover::after {
   transform: translateX(100%);
 }
 

@@ -5,6 +5,7 @@ const lightCodeTheme = require("prism-react-renderer/themes/palenight");
 const darkCodeTheme = require("prism-react-renderer/themes/shadesOfPurple");
 
 const { siteGraph, serializeJsonLd } = require("./src/data/entities.cjs");
+const { isEmergencyShutdown } = require("./src/data/incident.cjs");
 
 
 const math = require("remark-math");
@@ -72,11 +73,11 @@ const config = {
             label: "GitHub",
             position: "right",
           },
-          {
+          ...isEmergencyShutdown ? [] : [{
             href: "https://app.panoptic.xyz",
             label: "App",
             position: "right",
-          },
+          }],
         ],
       },
       footer: {

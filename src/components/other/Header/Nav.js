@@ -2,7 +2,7 @@ import React from "react";
 import Link from "@docusaurus/Link";
 import "./Nav.css"
 import { useHistory } from 'react-router-dom';
-import { APP_LINK } from "../../../constants";
+import { primaryNavLink } from "../../../constants";
 
 const Nav = ({purpleMode = false}) => {
 
@@ -20,7 +20,7 @@ const Nav = ({purpleMode = false}) => {
 
   return (
     <nav className="header__nav">
-      <Link className="nav__link" to="/earn">Earn</Link>
+      <Link className="nav__link" to={primaryNavLink.to}>{primaryNavLink.label}</Link>
       <button onClick={() => handleClick("/docs/intro")} className="nav__link">
         Docs
       </button>

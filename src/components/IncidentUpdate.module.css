@@ -1,0 +1,55 @@
+.notice {
+  background: var(--color-bg-dark);
+  color: var(--color-text-light);
+  padding: clamp(2.5rem, 9vh, 6rem) 1.5rem;
+}
+
+.notice article {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: #ffbf75;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.status::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.notice h1 {
+  margin: 1rem 0 2rem;
+  color: white;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.notice p {
+  margin: 1.25rem 0 0;
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.6;
+}
+
+.notice a {
+  color: var(--color-brand-300);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.notice a:hover,
+.notice a:focus-visible {
+  color: white;
+}
