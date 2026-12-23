@@ -10,6 +10,9 @@ import { APP_LINK } from '../../constants';
 import incident from '../../data/incident.cjs';
 
 function LaunchApp() {
+  if (incident.isEmergencyWithdraw) {
+    return <a href={incident.portfolioUrl} className={styles.navLaunchBtn}>Go to portfolio →</a>;
+  }
   if (incident.isEmergencyShutdown) {
     return (
       <button className={styles.navLaunchBtn} disabled title="The interface is temporarily disabled">

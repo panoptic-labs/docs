@@ -6,11 +6,24 @@ import styles from "./IncidentUpdate.module.css";
 
 export default function IncidentUpdate() {
   return (
-    <Layout title={incident.title} description={incident.description} purpleMode={false}>
+    <Layout title={incident.isEmergencyWithdraw ? incident.withdrawalTitle : incident.title}
+      description={incident.isEmergencyWithdraw ? incident.withdrawalDescription : incident.description} purpleMode={false}>
       <main className={styles.notice}>
         <article>
-          <div className={styles.status}>V2 markets paused</div>
-          <h1>{incident.title}</h1>
+          {incident.isEmergencyWithdraw ? (
+            <>
+              <div className={styles.status}>Panoptic V2 update</div>
+              <h1>{incident.withdrawalTitle}</h1>
+              <p>{incident.withdrawalDescription}</p>
+              <a href={incident.portfolioUrl} className={styles.cta}>Go to portfolio →</a>
+              <h2>Incident background</h2>
+            </>
+          ) : (
+            <>
+              <div className={styles.status}>V2 markets paused</div>
+              <h1>{incident.title}</h1>
+            </>
+          )}
           <p>
             We are actively investigating a{" "}
             <a href={incident.updateUrl} target="_blank" rel="noopener noreferrer">

@@ -46,13 +46,17 @@ async function readPage(route) {
 
 const homepage = await readPage("/");
 const description = incident.isEmergencyShutdown
-  ? incident.description
+  ? incident.isEmergencyWithdraw
+    ? incident.withdrawalDescription
+    : incident.description
   : definition;
 assert.ok(homepage.$("main").text().includes(description));
 assert.match(
   homepage.$("title").text(),
   incident.isEmergencyShutdown
-    ? /Panoptic Incident Update/
+    ? incident.isEmergencyWithdraw
+      ? /Withdrawals are available/
+      : /Panoptic Incident Update/
     : /Perpetual Options.*Uniswap/,
 );
 assert.equal(

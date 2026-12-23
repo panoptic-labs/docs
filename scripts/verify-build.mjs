@@ -102,26 +102,50 @@ async function verifyShutdown() {
   for (const file of pages) {
     const html = await readFile(new URL(file, build), "utf8");
     assert.doesNotMatch(
-      html,
+      incident.isEmergencyWithdraw
+        ? html.replaceAll(`href="${incident.portfolioUrl}"`, "")
+        : html,
       /\b(?:href|src)=["'](?:https?:)?\/\/app\.panoptic\.xyz\b/i,
       `Active app link in ${file}`,
     );
     if (file !== "index.html" && !file.startsWith("earn/")) continue;
     if (file.startsWith("earn/")) earnPages++;
     const page = load(html);
-    assert.equal(page("main h1").text(), incident.title, file);
+    if (incident.isEmergencyWithdraw) {
+      assert.equal(page("main h1").text(), incident.withdrawalTitle, file);
+      assert.equal(
+        page("main a").first().attr("href"),
+        incident.portfolioUrl,
+        file,
+      );
+      assert.equal(
+        page("header a").filter(
+          (_, a) => page(a).attr("href") === incident.portfolioUrl,
+        ).length,
+        1,
+        file,
+      );
+    } else {
+      assert.equal(page("main h1").text(), incident.title, file);
+      assert.equal(page("header button:disabled").text(), "Launch App", file);
+    }
     assert.deepEqual(
       page("main p")
         .toArray()
         .map((paragraph) => page(paragraph).text()),
-      [incident.description, ...incident.paragraphs],
+      [
+        ...(incident.isEmergencyWithdraw
+          ? [incident.withdrawalDescription]
+          : []),
+        incident.description,
+        ...incident.paragraphs,
+      ],
       file,
     );
     const updateLink = page("main p a");
     assert.equal(updateLink.length, 1, file);
     assert.equal(updateLink.attr("href"), incident.updateUrl, file);
     assert.equal(updateLink.text(), "security incident", file);
-    assert.equal(page("header button:disabled").text(), "Launch App", file);
     assert.equal(page('iframe, a[href^="/earn"]').length, 0, file);
   }
   assert.equal(earnPages, 48);

@@ -53,3 +53,27 @@
 .notice a:focus-visible {
   color: white;
 }
+
+.notice a.cta {
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 0.625rem;
+  color: white;
+  background: #6434cc;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.notice a.cta:hover,
+.notice a.cta:focus-visible {
+  background: #7547df;
+}
+
+.notice h2 {
+  margin: 3rem 0 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid #ffffff30;
+  font-size: 1.375rem;
+  color: white;
+}
