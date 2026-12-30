@@ -1,11 +1,22 @@
 [
   {
+    "title": "Panoptic Post-Mortem: The December 18 Exploit and Recovery",
+    "date": "2026-12-29",
+    "image": "/img/generated/recent-updates/3741f29e6c44955b-320.webp",
+    "link": "/blog/december-18-exploit-post-mortem",
+    "description": "How an attacker exploited Panoptic V2's premium accounting on December 18, 2026, what was lost, how we recovered the remaining funds, and what users should do now.",
+    "id": 1,
+    "imageSrcSet": "/img/generated/recent-updates/3741f29e6c44955b-320.webp 320w, /img/generated/recent-updates/3741f29e6c44955b-640.webp 640w, /img/generated/recent-updates/3741f29e6c44955b-960.webp 960w",
+    "imageWidth": 320,
+    "imageHeight": 167
+  },
+  {
     "title": "Panoptic brings perpetual covered calls to seven chains",
     "date": "2026-12-15",
     "image": "/img/generated/recent-updates/1be166d8c3251491-320.webp",
     "link": "/blog/perpetual-covered-calls-crypto-tokenized-stocks",
     "description": "Sell perpetual covered calls on HYPE, Zcash, BTC, ETH and tokenized stocks. Explore 53 pools across seven chains on Panoptic Earn.",
-    "id": 1,
+    "id": 2,
     "imageSrcSet": "/img/generated/recent-updates/1be166d8c3251491-320.webp 320w, /img/generated/recent-updates/1be166d8c3251491-640.webp 640w, /img/generated/recent-updates/1be166d8c3251491-960.webp 960w",
     "imageWidth": 320,
     "imageHeight": 180
@@ -16,7 +27,7 @@
     "image": "/img/generated/recent-updates/4a0cce77a358f6d3-320.webp",
     "link": "/blog/panoptic-v2.1",
     "description": "Same trading mechanics, timelocked upgrades across the protocol, and a more adaptable Panoptic for a post-AI, post-quantum era. Here's what changes in v2.1, why now, and what it means for your positions.",
-    "id": 2,
+    "id": 3,
     "imageSrcSet": "/img/generated/recent-updates/4a0cce77a358f6d3-320.webp 320w, /img/generated/recent-updates/4a0cce77a358f6d3-640.webp 640w, /img/generated/recent-updates/4a0cce77a358f6d3-960.webp 960w",
     "imageWidth": 320,
     "imageHeight": 180
@@ -27,7 +38,7 @@
     "image": "/img/generated/recent-updates/defc302ae588b8bc-320.webp",
     "link": "/research/panoptic-block-scholes-research-convexity-gap",
     "description": "Panoptic-native traders are supplied with the analytical tools for configuring whether to go long or short on perpetual options convexity.",
-    "id": 3,
+    "id": 4,
     "imageSrcSet": "/img/generated/recent-updates/defc302ae588b8bc-320.webp 320w, /img/generated/recent-updates/defc302ae588b8bc-640.webp 640w, /img/generated/recent-updates/defc302ae588b8bc-960.webp 960w",
     "imageWidth": 320,
     "imageHeight": 180
@@ -38,19 +49,8 @@
     "image": "/img/generated/recent-updates/778864d62daa53f8-320.webp",
     "link": "/blog/panoptic-new-pccs",
     "description": "Panoptic is permitting onchain natives to generate income on all of their favorite tokens through the launch of a novel Perpetual Covered Call (PCC) product.",
-    "id": 4,
-    "imageSrcSet": "/img/generated/recent-updates/778864d62daa53f8-320.webp 320w, /img/generated/recent-updates/778864d62daa53f8-624.webp 624w",
-    "imageWidth": 320,
-    "imageHeight": 180
-  },
-  {
-    "title": "Panoptic's Refreshed Vaults Are Now Open for Deposits",
-    "date": "2026-10-28",
-    "image": "/img/generated/recent-updates/470152d7dca3b596-320.webp",
-    "link": "/blog/panoptic-new-vault-UI",
-    "description": "Deposit caps have been lifted and new UI features have been implemented within the Panoptic Vault Suite. Read what has been changed in the UI/UX and dive into the investment mission behind each vault.",
     "id": 5,
-    "imageSrcSet": "/img/generated/recent-updates/470152d7dca3b596-320.webp 320w, /img/generated/recent-updates/470152d7dca3b596-624.webp 624w",
+    "imageSrcSet": "/img/generated/recent-updates/778864d62daa53f8-320.webp 320w, /img/generated/recent-updates/778864d62daa53f8-624.webp 624w",
     "imageWidth": 320,
     "imageHeight": 180
   }

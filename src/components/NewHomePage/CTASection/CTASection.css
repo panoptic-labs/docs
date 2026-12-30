@@ -5,6 +5,14 @@
   overflow: hidden;
 }
 
+.cta-section--newsletter {
+  padding: 72px 0;
+}
+
+.cta-section--newsletter .cta-newsletter {
+  margin-top: 0;
+}
+
 .cta-glow {
   position: absolute;
   top: 50%;

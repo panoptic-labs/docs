@@ -45,7 +45,28 @@ function Section({ id, tint = false, bordered = true, children }) {
 }
 
 export default function Home() {
-  if (incident.isEmergencyShutdown) return <IncidentUpdate />;
+  if (incident.isEmergencyShutdown) {
+    return (
+      <IncidentUpdate>
+        {incident.isEmergencyWithdraw && (
+          <MotionConfig reducedMotion="user">
+            <Section id="mechanism" tint>
+              <FadeIn><MechanismSection /></FadeIn>
+            </Section>
+            <Section id="updates">
+              <FadeIn><RecentUpdates /></FadeIn>
+            </Section>
+            <Section id="faq" tint>
+              <FadeIn><FAQPage /></FadeIn>
+            </Section>
+            <Section id="newsletter" bordered={false}>
+              <CTASection newsletterOnly />
+            </Section>
+          </MotionConfig>
+        )}
+      </IncidentUpdate>
+    );
+  }
 
   return (
     <Layout

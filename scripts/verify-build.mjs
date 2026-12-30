@@ -111,6 +111,11 @@ async function verifyShutdown() {
     if (file !== "index.html" && !file.startsWith("earn/")) continue;
     if (file.startsWith("earn/")) earnPages++;
     const page = load(html);
+    const notice = page("main [data-incident-notice]");
+    assert.equal(notice.length, 1, file);
+    if (file !== "index.html") {
+      assert.equal(page("main").children().length, 1, file);
+    }
     if (incident.isEmergencyWithdraw) {
       assert.equal(page("main h1").text(), incident.withdrawalTitle, file);
       assert.equal(
@@ -130,22 +135,27 @@ async function verifyShutdown() {
       assert.equal(page("header button:disabled").text(), "Launch App", file);
     }
     assert.deepEqual(
-      page("main p")
+      notice
+        .find("p")
         .toArray()
         .map((paragraph) => page(paragraph).text()),
-      [
-        ...(incident.isEmergencyWithdraw
-          ? [incident.withdrawalDescription]
-          : []),
-        incident.description,
-        ...incident.paragraphs,
-      ],
+      incident.isEmergencyWithdraw
+        ? [incident.withdrawalDescription, incident.background]
+        : [incident.description, ...incident.paragraphs],
       file,
     );
-    const updateLink = page("main p a");
-    assert.equal(updateLink.length, 1, file);
-    assert.equal(updateLink.attr("href"), incident.updateUrl, file);
-    assert.equal(updateLink.text(), "security incident", file);
+    if (incident.isEmergencyWithdraw) {
+      assert.equal(
+        notice.find(`a[href="${incident.postMortemUrl}"]`).length,
+        1,
+        file,
+      );
+    } else {
+      const updateLink = notice.find("p a");
+      assert.equal(updateLink.length, 1, file);
+      assert.equal(updateLink.attr("href"), incident.updateUrl, file);
+      assert.equal(updateLink.text(), "security incident", file);
+    }
     assert.equal(page('iframe, a[href^="/earn"]').length, 0, file);
   }
   assert.equal(earnPages, 48);

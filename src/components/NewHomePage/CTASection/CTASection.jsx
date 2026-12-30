@@ -55,10 +55,10 @@ function NewsletterModal({ open, onClose }) {
   );
 }
 
-export default function CTASection() {
+export default function CTASection({ newsletterOnly = false }) {
   const [newsletterOpen, setNewsletterOpen] = useState(false);
   return (
-    <section className="cta-section">
+    <section className={newsletterOnly ? "cta-section cta-section--newsletter" : "cta-section"}>
       <motion.div
         className="cta-glow"
         initial={{ scale: 0.6, opacity: 0 }}
@@ -67,47 +67,51 @@ export default function CTASection() {
         transition={{ duration: 1.2, ease: "easeOut" }}
       />
       <div className="cta-container">
-        <motion.div
-          className="section-eyebrow"
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-        >
-          Get Started
-        </motion.div>
-        <motion.h2
-          className="cta-title"
-          initial={{ opacity: 0, y: 30, scale: 0.97 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-        >
-          Earn more from<br/>the liquidity you have.
-        </motion.h2>
-        <motion.p
-          className="cta-desc"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-        >
-          Migrate your Uniswap position and earn 20%+ more fees — permissionless, non-custodial, live on Ethereum.
-        </motion.p>
-        <motion.div
-          className="cta-buttons"
-          initial={{ opacity: 0, y: 20, scale: 0.95 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2, type: "spring", stiffness: 200, damping: 20 }}
-        >
-          <a href={APP_LINK} className="btn-cta-big" target="_blank" rel="noopener noreferrer">
-            Migrate your position →
-          </a>
-          <a href="/docs/intro" className="btn-cta-outline">
-            Documentation
-          </a>
-        </motion.div>
+        {!newsletterOnly && (
+          <>
+            <motion.div
+              className="section-eyebrow"
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              Get Started
+            </motion.div>
+            <motion.h2
+              className="cta-title"
+              initial={{ opacity: 0, y: 30, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+            >
+              Earn more from<br/>the liquidity you have.
+            </motion.h2>
+            <motion.p
+              className="cta-desc"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
+              Migrate your Uniswap position and earn 20%+ more fees — permissionless, non-custodial, live on Ethereum.
+            </motion.p>
+            <motion.div
+              className="cta-buttons"
+              initial={{ opacity: 0, y: 20, scale: 0.95 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2, type: "spring", stiffness: 200, damping: 20 }}
+            >
+              <a href={APP_LINK} className="btn-cta-big" target="_blank" rel="noopener noreferrer">
+                Migrate your position →
+              </a>
+              <a href="/docs/intro" className="btn-cta-outline">
+                Documentation
+              </a>
+            </motion.div>
+          </>
+        )}
 
         {/* Newsletter signup */}
         <motion.div
@@ -123,7 +127,7 @@ export default function CTASection() {
                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                 <polyline points="22,6 12,13 2,6" />
               </svg>
-              <span>Stay up to date with DeFi options</span>
+              <span>{newsletterOnly ? "Get updates from Panoptic" : "Stay up to date with DeFi options"}</span>
             </div>
             <button
               onClick={() => setNewsletterOpen(true)}
